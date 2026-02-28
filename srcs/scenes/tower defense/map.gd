@@ -7,8 +7,7 @@ var health = 100
 func _ready() -> void:
 	
 	while health >= 100:
-		await get_tree().create_timer(2).timeout
-		summonenemy(scene)
+		get_tree().create_timer(2).timeout.connect(Callable(summonenemy).bind(scene))
 	pass # Replace with function body.
 
 
