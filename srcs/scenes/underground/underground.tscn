@@ -1,3 +1,66 @@
 [gd_scene format=3 uid="uid://chponx6l7tekx"]
 
+[ext_resource type="Texture2D" uid="uid://b2jg7c5eo2mea" path="res://srcs/assets/blocks/bedrock.png" id="1_weqio"]
+[ext_resource type="Texture2D" uid="uid://8otwha6jml37" path="res://srcs/assets/blocks/coal_ore.png" id="2_q765q"]
+[ext_resource type="Texture2D" uid="uid://bqp6h50j3uqjo" path="res://srcs/assets/blocks/diamond_ore.png" id="3_v4t34"]
+[ext_resource type="Texture2D" uid="uid://cr636axclbuw7" path="res://srcs/assets/blocks/dirt.png" id="4_67vcl"]
+[ext_resource type="Texture2D" uid="uid://c6fmq0mjfrhrb" path="res://srcs/assets/blocks/gold_ore.png" id="5_sg7ra"]
+[ext_resource type="Texture2D" uid="uid://cnm0sa4qk1w85" path="res://srcs/assets/blocks/iron_ore.png" id="6_6vpwj"]
+[ext_resource type="Texture2D" uid="uid://t8a62yp05w3j" path="res://srcs/assets/blocks/stone.png" id="7_hrsyl"]
+[ext_resource type="Script" uid="uid://xgbmkynvjkvy" path="res://srcs/scenes/underground/underground.gd" id="8_q765q"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q765q"]
+texture = ExtResource("2_q765q")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v4t34"]
+texture = ExtResource("3_v4t34")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_67vcl"]
+texture = ExtResource("5_sg7ra")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sg7ra"]
+texture = ExtResource("6_6vpwj")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6vpwj"]
+texture = ExtResource("1_weqio")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hrsyl"]
+texture = ExtResource("4_67vcl")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ceoe4"]
+texture = ExtResource("7_hrsyl")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_sot51"]
+sources/7 = SubResource("TileSetAtlasSource_6vpwj")
+sources/8 = SubResource("TileSetAtlasSource_hrsyl")
+sources/9 = SubResource("TileSetAtlasSource_ceoe4")
+sources/10 = SubResource("TileSetAtlasSource_q765q")
+sources/11 = SubResource("TileSetAtlasSource_v4t34")
+sources/12 = SubResource("TileSetAtlasSource_67vcl")
+sources/13 = SubResource("TileSetAtlasSource_sg7ra")
+
 [node name="Underground" type="Node2D" unique_id=1862485685]
+
+[node name="Underground" type="TileMapLayer" parent="." unique_id=1712696900]
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_set = SubResource("TileSet_sot51")
+script = ExtResource("8_q765q")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=989556540]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=525813726]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3382805, 0.6318354, 0.984857, 1)

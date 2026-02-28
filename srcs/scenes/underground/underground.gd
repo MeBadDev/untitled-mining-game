@@ -1,0 +1,59 @@
+extends TileMapLayer
+
+@export var STONE_START = 16
+@export var DEPTH = 24
+@export var WIDTH = 64
+@export var ore_head_count = 32
+
+@onready var rng := RandomNumberGenerator.new()
+const tiles = {
+	"bedrock": {
+		"source_id": 7
+		},
+	"dirt": {
+		"source_id": 8,
+		},
+	"stone": {
+		"source_id": 9,
+		},
+	"coal_ore": {
+		"source_id": 10,
+		"connect_rate": 0.8
+		},
+	"diamond_ore": {
+		"source_id": 11,
+		"connect_rate": 0.5
+		},
+	"gold_ore": {
+		"source_id": 12,
+		"connect_rate" : 0.6
+		},
+	"iron_ore": {
+		"source_id": 13,
+		"connect_rate": 0.7
+		},
+}
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	for x in WIDTH:
+		for y in DEPTH:
+			var coord := Vector2i(x, y + STONE_START)
+			set_cell(coord, tiles.stone.source_id, Vector2i.ZERO)
+	
+	# place ores at random positions
+	for i in ore_head_count:
+		var ore_type :Dictionary = [tiles.coal_ore, tiles.diamond_ore, tiles.gold_ore, tiles.iron_ore].pick_random()
+		var walk := true
+		var head_x := rng.randi_range(0,WIDTH)
+		var head_y := rng.randi_range(STONE_START, DEPTH + STONE_START)
+		var head_coords := Vector2i(head_x, head_y)
+		while walk:
+			if rng.randf() <= 0.6:
+				walk = false
+			
+			# Replace the cell with the ore
+			set_cell(head_coords, ore_type.source_id, Vector2i.ZERO)
+			# Randomly walk in these directions
+			var directions = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
+			head_coords += directions.pick_random()
