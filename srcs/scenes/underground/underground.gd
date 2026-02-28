@@ -4,7 +4,7 @@ class_name MiningLayer
 @export var DEPTH = 24
 @export var WIDTH = 64
 @export var ore_head_count = 32
-
+@export var coin_particle :PackedScene
 @onready var rng := RandomNumberGenerator.new()
 const tiles = {
 	"bedrock": {
@@ -90,4 +90,9 @@ func mine_cell(coords: Vector2i):
 	# add block worth to player's wallet
 	var block_worth : int = get_cell_tile_data(coords).get_custom_data("price")
 	GlobalDatas.add_money(block_worth)
+	# Play animation
+	var particle :CoinParticle = coin_particle.instantiate()
+	add_child(particle)
+	particle.global_position = to_global(map_to_local(coords))
+	particle.start_particle(str(block_worth))
 	erase_cell(coords)

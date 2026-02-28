@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cnm0sa4qk1w85" path="res://srcs/assets/blocks/iron_ore.png" id="6_6vpwj"]
 [ext_resource type="Texture2D" uid="uid://t8a62yp05w3j" path="res://srcs/assets/blocks/stone.png" id="7_hrsyl"]
 [ext_resource type="Script" uid="uid://xgbmkynvjkvy" path="res://srcs/scenes/underground/underground.gd" id="8_q765q"]
+[ext_resource type="PackedScene" uid="uid://byrjvice6qi6f" path="res://srcs/scenes/mining_player/coin_particle.tscn" id="9_67vcl"]
 [ext_resource type="PackedScene" uid="uid://krhnyc7pk8xf" path="res://srcs/scenes/mining_player/MinerPlayer.tscn" id="10_67vcl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q765q"]
@@ -70,6 +71,7 @@ texture_filter = 1
 scale = Vector2(2, 2)
 tile_set = SubResource("TileSet_sot51")
 script = ExtResource("8_q765q")
+coin_particle = ExtResource("9_67vcl")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=989556540]
 layer = -1

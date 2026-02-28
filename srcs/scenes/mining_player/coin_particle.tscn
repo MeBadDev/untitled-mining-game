@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://byrjvice6qi6f"]
+
+[ext_resource type="Script" uid="uid://cwt3bjyccilcn" path="res://srcs/scenes/mining_player/coin_particle.gd" id="1_rt6jc"]
+[ext_resource type="Texture2D" uid="uid://bj2onu6v7kt1r" path="res://srcs/assets/coin.png" id="2_jlrtq"]
+[ext_resource type="FontFile" uid="uid://ckbs8thffuy58" path="res://srcs/assets/fonts/Jersey10-Regular.ttf" id="3_pxrsd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jxy1"]
+atlas = ExtResource("2_jlrtq")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_rt6jc"]
+viewport_path = NodePath("ObtainCoinViewport")
+
+[sub_resource type="Gradient" id="Gradient_cidkg"]
+offsets = PackedFloat32Array(0, 0.897541, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.23360658, 1, 1, 1, 0)
+
+[node name="CoinParticle" type="Node2D" unique_id=1421277569]
+script = ExtResource("1_rt6jc")
+
+[node name="ObtainCoinViewport" type="SubViewport" parent="." unique_id=150734886]
+transparent_bg = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ObtainCoinViewport" unique_id=1006374856]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -117.5
+offset_top = -69.0
+offset_right = 117.5
+offset_bottom = 69.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ObtainCoinViewport/HBoxContainer" unique_id=402671352]
+texture_filter = 1
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_7jxy1")
+stretch_mode = 4
+
+[node name="CoinDisplay" type="Label" parent="ObtainCoinViewport/HBoxContainer" unique_id=1032488050]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("3_pxrsd")
+theme_override_font_sizes/font_size = 128
+text = "+2000"
+vertical_alignment = 1
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1537881107]
+z_index = 5
+amount = 1
+texture = SubResource("ViewportTexture_rt6jc")
+lifetime = 0.5
+one_shot = true
+direction = Vector2(0, -15)
+spread = 26.05
+gravity = Vector2(0, 490)
+initial_velocity_min = 75.0
+initial_velocity_max = 100.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+damping_min = 24.342
+damping_max = 61.184
+scale_amount_min = 0.25
+scale_amount_max = 0.3
+color_ramp = SubResource("Gradient_cidkg")
+
+[connection signal="finished" from="CPUParticles2D" to="." method="_on_cpu_particles_2d_finished"]
