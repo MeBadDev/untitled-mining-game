@@ -1,8 +1,8 @@
 extends Sprite2D
 var summonableenemies ={
-	"flight" =  preload("res://srcs/scenes/tower defense/enemy.tscn")
+	"flight" =  {0:preload("res://srcs/scenes/tower defense/enemy.tscn"),1:5,2:200}
 }
-
+#enemy stat formatting = {0:enemy itself,1:damage,2:speed}
 var health = 100
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -30,14 +30,13 @@ func spawnenemywave(enemylist):
 		var enemyname = enemytosummon[0]
 		var amount =  enemytosummon[1]
 		var timer =  enemytosummon[2]
-		print(enemyname,amount,timer)
 		for i in range(amount):
 			await get_tree().create_timer(timer).timeout
 			summonenemy(summonableenemies[enemyname])	
 	pass
 
 func summonenemy(enemya):
-	var enemy = enemya.instantiate()
+	var enemy = enemya[0].instantiate()
 	var waypointnum = 0
 	var tween
 	add_child(enemy)
@@ -51,14 +50,14 @@ func summonenemy(enemya):
 		if waypointnum <= $"../Waypoints".get_children().size():
 			var distancebetween = enemy.position.distance_to($"../Waypoints".find_child(str(waypointnum)).position)
 			#distance between enemy and next waypoint
-			var speed = 250
+			var speed = enemya[2]
 			#Enemy speed
 			var time = distancebetween/speed
 			tween.tween_property(enemy,"position",$"../Waypoints".find_child(str(waypointnum)).position,time)
 			#moves enemy
 		#enemy.position = $"../Waypoints".find_child(str(waypointnum)).position
 			await get_tree().create_timer(time).timeout
-	var enemydamage = 5
+	var enemydamage = enemya[1]
 	#amount of damage enemy does to base
 	health -=enemydamage
 	print(health)
