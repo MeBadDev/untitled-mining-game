@@ -1,7 +1,7 @@
 extends Node
 
 var money :int = 0
-var block_mine_cooldown := 0.0:
+var block_mine_cooldown := 0.1:
 	set(value):
 		mine_cooldown_changed.emit()
 
