@@ -53,3 +53,9 @@ scale = Vector2(0.3984375, 0.359375)
 texture = ExtResource("3_f1emq")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=895142513]
+
+[node name="Timer" type="Timer" parent="." unique_id=1460919489]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="map" method="spawn_enemy"]
