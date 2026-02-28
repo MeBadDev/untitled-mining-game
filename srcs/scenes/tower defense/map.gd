@@ -1,15 +1,41 @@
 extends Sprite2D
-var scene = preload("res://srcs/scenes/tower defense/enemy.tscn")
+var summonableenemies ={
+	"flight" =  preload("res://srcs/scenes/tower defense/enemy.tscn")
+}
 
 var health = 100
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
+	var enemylist = {
+		{
+		0:"flight",
+		1:5,
+		2:1.0
+		}:[1]
+		,{
+		0:"flight",
+		1:10,
+		2:0.5
+		}:[2]
+		}
+	spawnenemywave(enemylist)
 	#while health >= 100:
 	pass
-func spawn_enemy():
-	summonenemy(scene)
-	# Called every frame. 'delta' is the elapsed time since the previous frame.
+#enemylist format {{enemy(string),amount to summon(integer),timer between(float)}}
+#}
+func spawnenemywave(enemylist):
+	print(enemylist)
+	for enemytosummon in enemylist:
+		print(enemytosummon)
+		var enemyname = enemytosummon[0]
+		var amount =  enemytosummon[1]
+		var timer =  enemytosummon[2]
+		print(enemyname,amount,timer)
+		for i in range(amount):
+			await get_tree().create_timer(timer).timeout
+			summonenemy(summonableenemies[enemyname])	
+	pass
+
 func summonenemy(enemya):
 	var enemy = enemya.instantiate()
 	var waypointnum = 0
@@ -19,16 +45,22 @@ func summonenemy(enemya):
 	for waypoint in $"../Waypoints".get_children():	
 		if tween:
 			tween.kill()
+			#kills previous movement anim prevents errors
 		waypointnum +=1
 		tween = create_tween()
 		if waypointnum <= $"../Waypoints".get_children().size():
 			var distancebetween = enemy.position.distance_to($"../Waypoints".find_child(str(waypointnum)).position)
-			print(distancebetween)
-			var time = distancebetween/250
+			#distance between enemy and next waypoint
+			var speed = 250
+			#Enemy speed
+			var time = distancebetween/speed
 			tween.tween_property(enemy,"position",$"../Waypoints".find_child(str(waypointnum)).position,time)
+			#moves enemy
 		#enemy.position = $"../Waypoints".find_child(str(waypointnum)).position
 			await get_tree().create_timer(time).timeout
-	health -=5
+	var enemydamage = 5
+	#amount of damage enemy does to base
+	health -=enemydamage
 	print(health)
 	enemy.queue_free()
 	
