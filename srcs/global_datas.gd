@@ -1,7 +1,11 @@
 extends Node
 
 var money :int = 0
+var block_mine_cooldown := 0.0:
+	set(value):
+		mine_cooldown_changed.emit()
 
+signal mine_cooldown_changed
 signal money_amount_changed
 
 func add_money(amount: int):
@@ -14,3 +18,15 @@ func set_money(amount: int):
 
 func get_money():
 	return money
+
+func format_number(number: float) -> String:
+	# this is making me dizzy...
+	# hopefully this is correct, because ahhhhhh
+	if number >= 1000000000:
+		return str(snapped(number / 1000000000.0, 0.1)) + "B"
+	elif number >= 1000000:
+		return str(snapped(number / 1000000.0, 0.1)) + "M"
+	elif number >= 1000:
+		return str(snapped(number / 1000.0, 0.1)) + "k"
+	else:
+		return str(number)

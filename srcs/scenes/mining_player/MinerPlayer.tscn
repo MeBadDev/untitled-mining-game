@@ -28,8 +28,10 @@ offset_right = 16.0
 offset_bottom = 32.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1222606018]
-zoom = Vector2(2, 2)
+zoom = Vector2(1.5, 1.5)
 limit_left = 0
+limit_right = 1152
+limit_bottom = 2504
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=259739994]
 

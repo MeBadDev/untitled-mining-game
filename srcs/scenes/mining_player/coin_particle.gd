@@ -3,7 +3,7 @@ class_name CoinParticle
 
 @onready var particle := $CPUParticles2D
 func start_particle(amount: String):
-	%CoinDisplay.text = "+" + amount
+	%CoinDisplay.text = "+" + GlobalDatas.format_number(int(amount))
 	$CPUParticles2D.emitting = true
 
 

@@ -6,4 +6,4 @@ func _ready() -> void:
 	
 	
 func update_coin_count() -> void:
-	display.text = str(GlobalDatas.money)
+	display.text = GlobalDatas.format_number(GlobalDatas.get_money())
