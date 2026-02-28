@@ -3,4 +3,6 @@
 [ext_resource type="Script" uid="uid://6vaenvbs3y8x" path="res://srcs/scenes/DEBUG_prototype_camera/debug_camera.gd" id="1_vns64"]
 
 [node name="DebugCamera" type="Camera2D" unique_id=1241579571]
+limit_bottom = 1280
+limit_smoothed = true
 script = ExtResource("1_vns64")

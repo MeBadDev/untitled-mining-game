@@ -1,5 +1,5 @@
 extends TileMapLayer
-
+class_name MiningLayer
 @export var STONE_START = 16
 @export var DEPTH = 24
 @export var WIDTH = 64
@@ -42,8 +42,10 @@ func _ready() -> void:
 			set_cell(coord, tiles.dirt.source_id, Vector2i.ZERO)
 		for y in DEPTH:
 			var coord := Vector2i(x, y + STONE_START)
+			if y == DEPTH - 1:
+				set_cell(coord, tiles.bedrock.source_id, Vector2i.ZERO)
+				continue
 			set_cell(coord, tiles.stone.source_id, Vector2i.ZERO)
-	
 	# place ores at random positions
 	for i in ore_head_count:
 		var ore_type :Dictionary = [tiles.coal_ore, tiles.diamond_ore, tiles.gold_ore, tiles.iron_ore].pick_random()
@@ -51,17 +53,31 @@ func _ready() -> void:
 		var head_x := rng.randi_range(0,WIDTH)
 		var head_y := rng.randi_range(STONE_START, DEPTH + STONE_START)
 		var head_coords := Vector2i(head_x, head_y)
-		while walk:
+		generate_ore(head_coords, ore_type)
+		
+
+
+func generate_ore(head_coords: Vector2i, ore_type: Dictionary):
+	var walk = true
+	while walk:
+			var out_of_map := head_coords.y <= STONE_START or head_coords.y >= STONE_START + DEPTH
+			if out_of_map:
+				walk = false
+				return
 			if rng.randf() <= 0.6:
 				walk = false
-			
+				
 			# Replace the cell with the ore
 			set_cell(head_coords, ore_type.source_id, Vector2i.ZERO)
 			# Randomly walk in these directions
 			var directions = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 			head_coords += directions.pick_random()
-
 # TODO: Remove this. This reloads the scene every time R is pressed to debug
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("DEBUG_reload_scene"):
 		get_tree().reload_current_scene()
+
+func mine_cell(coords: Vector2i):
+	# passing an empty/invalid source id + atlas coords replaces the cell with nothing
+	# essentially removing the cell
+	set_cell(coords)
