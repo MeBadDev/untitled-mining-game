@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cnm0sa4qk1w85" path="res://srcs/assets/blocks/iron_ore.png" id="6_6vpwj"]
 [ext_resource type="Texture2D" uid="uid://t8a62yp05w3j" path="res://srcs/assets/blocks/stone.png" id="7_hrsyl"]
 [ext_resource type="Script" uid="uid://xgbmkynvjkvy" path="res://srcs/scenes/underground/underground.gd" id="8_q765q"]
+[ext_resource type="PackedScene" uid="uid://dv6cgo07v2l3q" path="res://srcs/scenes/DEBUG_prototype_camera/debug_camera.tscn" id="9_v4t34"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q765q"]
 texture = ExtResource("2_q765q")
@@ -64,3 +65,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.3382805, 0.6318354, 0.984857, 1)
+
+[node name="DebugCamera" parent="." unique_id=1241579571 instance=ExtResource("9_v4t34")]
+position = Vector2(614, 374)
