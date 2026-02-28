@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://3a3geq3lmtd4"]
+
+[ext_resource type="Texture2D" uid="uid://dgbrymaj3byvw" path="res://srcs/assets/tower defense assets/testmap.png" id="1_swqp3"]
+[ext_resource type="Texture2D" uid="uid://dnmo2r2arb3h3" path="res://icon.svg" id="2_2h5hp"]
+
+[node name="Map" type="Node" unique_id=323334832]
+
+[node name="map" type="Sprite2D" parent="." unique_id=1368592208]
+texture = ExtResource("1_swqp3")
+
+[node name="Waypoints" type="Node" parent="." unique_id=1338916810]
+
+[node name="0" type="Sprite2D" parent="Waypoints" unique_id=1382529346]
+position = Vector2(-438, 91)
+scale = Vector2(0.3984375, 0.359375)
+texture = ExtResource("2_2h5hp")
+
+[node name="1" type="Sprite2D" parent="Waypoints" unique_id=522805273]
+position = Vector2(-188.00003, 113)
+scale = Vector2(0.3984375, 0.359375)
+texture = ExtResource("2_2h5hp")
+
+[node name="2" type="Sprite2D" parent="Waypoints" unique_id=1301902886]
+position = Vector2(-177, -77)
+scale = Vector2(0.3984375, 0.359375)
+texture = ExtResource("2_2h5hp")
+
+[node name="3" type="Sprite2D" parent="Waypoints" unique_id=790617929]
+position = Vector2(69.999985, -42)
+scale = Vector2(0.3984375, 0.359375)
+texture = ExtResource("2_2h5hp")
+
+[node name="4" type="Sprite2D" parent="Waypoints" unique_id=1741687792]
+position = Vector2(71.00001, 116)
+scale = Vector2(0.3984375, 0.359375)
+texture = ExtResource("2_2h5hp")
+
+[node name="5" type="Sprite2D" parent="Waypoints" unique_id=2028123183]
+position = Vector2(295.00003, 61)
+scale = Vector2(0.3984375, 0.359375)
+texture = ExtResource("2_2h5hp")
+
+[node name="6" type="Sprite2D" parent="Waypoints" unique_id=1647623689]
+position = Vector2(272.00003, -93)
+scale = Vector2(0.3984375, 0.359375)
+texture = ExtResource("2_2h5hp")
+
+[node name="7" type="Sprite2D" parent="Waypoints" unique_id=1721881918]
+position = Vector2(391, -92.00001)
+scale = Vector2(0.3984375, 0.359375)
+texture = ExtResource("2_2h5hp")
