@@ -13,9 +13,10 @@ func _ready() -> void:
 		tween = create_tween()
 		var distancebetween = instance.position.distance_to($"../Waypoints".find_child(str(waypointnum)).position)
 		print(distancebetween)
-		tween.tween_property(instance,"position",$"../Waypoints".find_child(str(waypointnum)).position,distancebetween)
+		var time = distancebetween/250
+		tween.tween_property(instance,"position",$"../Waypoints".find_child(str(waypointnum)).position,time)
 		#instance.position = $"../Waypoints".find_child(str(waypointnum)).position
-		#await get_tree().create_timer(1.0).timeout
+		await get_tree().create_timer(time).timeout
 	pass # Replace with function body.
 
 
