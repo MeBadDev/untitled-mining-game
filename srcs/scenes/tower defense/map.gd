@@ -21,7 +21,7 @@ func _ready() -> void:
 	spawnenemywave(enemylist)
 	#while health >= 100:
 	pass
-#enemylist format {{enemy(string),amount to summon(integer),timer between(float)}}
+#enemylist format {{0:enemy(string),1:amount to summon(integer),2:timer between(float)}:[wavenumber]}
 #}
 func spawnenemywave(enemylist):
 	print(enemylist)
