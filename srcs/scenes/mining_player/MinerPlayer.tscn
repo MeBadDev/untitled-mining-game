@@ -1,9 +1,19 @@
 [gd_scene format=3 uid="uid://krhnyc7pk8xf"]
 
 [ext_resource type="Script" uid="uid://rjpebla4xetl" path="res://srcs/scenes/mining_player/miner_player.gd" id="1_5n308"]
+[ext_resource type="Texture2D" uid="uid://bj2onu6v7kt1r" path="res://srcs/assets/coin.png" id="2_pn33p"]
+[ext_resource type="Script" uid="uid://ge5qcd454p1u" path="res://srcs/scenes/mining_player/coin_display.gd" id="2_waeh3"]
+[ext_resource type="FontFile" uid="uid://ckbs8thffuy58" path="res://srcs/assets/fonts/Jersey10-Regular.ttf" id="3_lvuuf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5cbl6"]
 size = Vector2(32, 64)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5n308"]
+bg_color = Color(0.17987993, 0.07724891, 0.017037757, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pn33p"]
+atlas = ExtResource("2_pn33p")
+region = Rect2(0, 0, 16, 16)
 
 [node name="MinerPlayer" type="CharacterBody2D" unique_id=411920844]
 script = ExtResource("1_5n308")
@@ -22,3 +32,35 @@ zoom = Vector2(2, 2)
 limit_left = 0
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=259739994]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=822720224]
+
+[node name="CoinDisplay" type="Panel" parent="CanvasLayer" unique_id=1626432430]
+offset_right = 101.0
+offset_bottom = 48.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5n308")
+script = ExtResource("2_waeh3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/CoinDisplay" unique_id=718351619]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/CoinDisplay/HBoxContainer" unique_id=1231704815]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+texture = SubResource("AtlasTexture_pn33p")
+stretch_mode = 4
+
+[node name="CoinDisplay" type="Label" parent="CanvasLayer/CoinDisplay/HBoxContainer" unique_id=620446537]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("3_lvuuf")
+theme_override_font_sizes/font_size = 32
+text = "20"

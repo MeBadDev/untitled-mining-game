@@ -14,6 +14,10 @@ config/name="beneath-the-surface-2"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GlobalDatas="*uid://bge7j4lii6soa"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/gdscript_formatter/plugin.cfg")
