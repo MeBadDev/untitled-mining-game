@@ -5,6 +5,8 @@ var summonableenemies ={
 var summonabletower = {
 	"test" = {0:preload("res://srcs/scenes/tower defense/tower.tscn"),1:5,2:200,3:0.8}
 }
+var alltowers = []
+var allenemies = []
 #enemy stat formatting = {0:enemy itself,1:damage,2:speed}
 var health = 100
 # Called when the node enters the scene tree for the first time.
@@ -44,6 +46,8 @@ func summonenemy(enemya):
 	var waypointnum = 0
 	var tween
 	add_child(enemy)
+	allenemies.insert(allenemies.size(),enemy)
+	print(allenemies)
 	enemy.position = $"../Waypoints/1".position
 	for waypoint in $"../Waypoints".get_children():	
 		if tween:
@@ -65,13 +69,16 @@ func summonenemy(enemya):
 	#amount of damage enemy does to base
 	health -=enemydamage
 	print(health)
+	allenemies.erase(enemy)
+	print(allenemies)
 	enemy.queue_free()
 	
 func summontower(towera,towerposition):
 	var tower = towera[0].instantiate()
 	add_child(tower)
 	tower.position = towerposition
-	print(tower.name, tower.position)
+	alltowers.insert(alltowers.size(),tower)
+	print(alltowers)
 
 func _process(delta: float) -> void:
 	pass
