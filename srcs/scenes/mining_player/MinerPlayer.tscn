@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bj2onu6v7kt1r" path="res://srcs/assets/coin.png" id="2_pn33p"]
 [ext_resource type="Script" uid="uid://ge5qcd454p1u" path="res://srcs/scenes/mining_player/coin_display.gd" id="2_waeh3"]
 [ext_resource type="FontFile" uid="uid://ckbs8thffuy58" path="res://srcs/assets/fonts/Jersey10-Regular.ttf" id="3_lvuuf"]
+[ext_resource type="PackedScene" uid="uid://cukk81kiqvbiu" path="res://srcs/scenes/keypress_indicator/keypress_indicator.tscn" id="5_xxuc4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5cbl6"]
 size = Vector2(32, 64)
@@ -66,3 +67,33 @@ theme_override_constants/outline_size = 16
 theme_override_fonts/font = ExtResource("3_lvuuf")
 theme_override_font_sizes/font_size = 32
 text = "0"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1954851271]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -399.0
+offset_top = -64.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1964206648]
+layout_mode = 2
+
+[node name="KeypressIndicator" parent="CanvasLayer/MarginContainer/HBoxContainer" unique_id=1106963401 instance=ExtResource("5_xxuc4")]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/HBoxContainer" unique_id=447276426]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lvuuf")
+theme_override_font_sizes/font_size = 48
+text = "Teleport to surface"

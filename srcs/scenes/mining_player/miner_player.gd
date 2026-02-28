@@ -25,6 +25,10 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("tp_to_mine_surface"):
+		global_position = %SurfaceTPSpawn.global_position
+
 func _process(delta: float) -> void:
 	mine_cooldown -= delta
 	mine_cooldown = max(0.0, mine_cooldown)

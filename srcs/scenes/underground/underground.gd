@@ -79,10 +79,6 @@ func generate_world() -> void:
 				
 			set_cell(coords, final_source_id, Vector2i.ZERO)
 
-# TODO: Remove this. This reloads the scene every time R is pressed to debug
-func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("DEBUG_reload_scene"):
-		get_tree().reload_current_scene()
 
 func mine_cell(coords: Vector2i):
 	if get_cell_source_id(coords) == tiles.bedrock.source_id:

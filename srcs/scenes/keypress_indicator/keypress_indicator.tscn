@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cukk81kiqvbiu"]
+
+[ext_resource type="Texture2D" uid="uid://bsd6jcxirhtce" path="res://srcs/assets/SimpleKeys/SimpleKeys/Jumbo/Dark/Spritesheets/R.png" id="1_uli2f"]
+[ext_resource type="Script" uid="uid://brs16l3acsx6f" path="res://srcs/scenes/keypress_indicator/keypress_indicator.gd" id="1_w0d3l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0d3l"]
+atlas = ExtResource("1_uli2f")
+region = Rect2(0, 0, 19, 20)
+
+[sub_resource type="InputEventKey" id="InputEventKey_uli2f"]
+device = -1
+keycode = 82
+unicode = 114
+
+[node name="KeypressIndicator" type="TextureRect" unique_id=1106963401]
+texture_filter = 1
+custom_minimum_size = Vector2(40, 40)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_w0d3l")
+expand_mode = 2
+stretch_mode = 4
+script = ExtResource("1_w0d3l")
+listen_for = SubResource("InputEventKey_uli2f")
