@@ -8,28 +8,31 @@
 [ext_resource type="Texture2D" uid="uid://cnm0sa4qk1w85" path="res://srcs/assets/blocks/iron_ore.png" id="6_6vpwj"]
 [ext_resource type="Texture2D" uid="uid://t8a62yp05w3j" path="res://srcs/assets/blocks/stone.png" id="7_hrsyl"]
 [ext_resource type="Script" uid="uid://xgbmkynvjkvy" path="res://srcs/scenes/underground/underground.gd" id="8_q765q"]
-[ext_resource type="PackedScene" uid="uid://dv6cgo07v2l3q" path="res://srcs/scenes/DEBUG_prototype_camera/debug_camera.tscn" id="9_v4t34"]
 [ext_resource type="PackedScene" uid="uid://krhnyc7pk8xf" path="res://srcs/scenes/mining_player/MinerPlayer.tscn" id="10_67vcl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q765q"]
 texture = ExtResource("2_q765q")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/custom_data_0 = 200
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v4t34"]
 texture = ExtResource("3_v4t34")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/custom_data_0 = 500
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_67vcl"]
 texture = ExtResource("5_sg7ra")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/custom_data_0 = 350
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sg7ra"]
 texture = ExtResource("6_6vpwj")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/custom_data_0 = 250
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6vpwj"]
 texture = ExtResource("1_weqio")
@@ -40,14 +43,18 @@ texture = ExtResource("1_weqio")
 texture = ExtResource("4_67vcl")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/custom_data_0 = 100
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ceoe4"]
 texture = ExtResource("7_hrsyl")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/custom_data_0 = 150
 
 [sub_resource type="TileSet" id="TileSet_sot51"]
 physics_layer_0/collision_layer = 1
+custom_data_layer_0/name = "price"
+custom_data_layer_0/type = 2
 sources/7 = SubResource("TileSetAtlasSource_6vpwj")
 sources/8 = SubResource("TileSetAtlasSource_hrsyl")
 sources/9 = SubResource("TileSetAtlasSource_ceoe4")
@@ -57,10 +64,6 @@ sources/12 = SubResource("TileSetAtlasSource_67vcl")
 sources/13 = SubResource("TileSetAtlasSource_sg7ra")
 
 [node name="Underground" type="Node2D" unique_id=1862485685]
-
-[node name="DebugCamera" parent="." unique_id=1241579571 instance=ExtResource("9_v4t34")]
-position = Vector2(665, 332)
-limit_enabled = false
 
 [node name="Underground" type="TileMapLayer" parent="." unique_id=1712696900]
 texture_filter = 1
@@ -80,6 +83,5 @@ grow_vertical = 2
 color = Color(0.3382805, 0.6318354, 0.984857, 1)
 
 [node name="MinerPlayer" parent="." unique_id=411920844 node_paths=PackedStringArray("mining_layer") instance=ExtResource("10_67vcl")]
-visible = false
 position = Vector2(841, 203)
 mining_layer = NodePath("../Underground")

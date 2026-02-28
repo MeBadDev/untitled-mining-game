@@ -8,7 +8,8 @@ class_name MiningLayer
 @onready var rng := RandomNumberGenerator.new()
 const tiles = {
 	"bedrock": {
-		"source_id": 7
+		"source_id": 7,
+		
 		},
 	"dirt": {
 		"source_id": 8,
@@ -60,7 +61,7 @@ func _ready() -> void:
 func generate_ore(head_coords: Vector2i, ore_type: Dictionary):
 	var walk = true
 	while walk:
-			var out_of_map := head_coords.y <= STONE_START or head_coords.y >= STONE_START + DEPTH
+			var out_of_map := head_coords.y <= STONE_START or head_coords.y >= STONE_START + DEPTH - 1
 			if out_of_map:
 				walk = false
 				return
@@ -80,4 +81,13 @@ func _input(event: InputEvent) -> void:
 func mine_cell(coords: Vector2i):
 	# passing an empty/invalid source id + atlas coords replaces the cell with nothing
 	# essentially removing the cell
-	set_cell(coords)
+	if get_cell_source_id(coords) == tiles.bedrock.source_id:
+		return
+	
+	if not get_cell_tile_data(coords):
+		# the tile does not exists or does not have a price.
+		return
+	# add block worth to player's wallet
+	var block_worth : int = get_cell_tile_data(coords).get_custom_data("price")
+	GlobalDatas.add_money(block_worth)
+	erase_cell(coords)
