@@ -37,6 +37,9 @@ const tiles = {
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for x in WIDTH:
+		for i in 3:
+			var coord := Vector2i(x, STONE_START - (i + 1))
+			set_cell(coord, tiles.dirt.source_id, Vector2i.ZERO)
 		for y in DEPTH:
 			var coord := Vector2i(x, y + STONE_START)
 			set_cell(coord, tiles.stone.source_id, Vector2i.ZERO)
@@ -57,3 +60,8 @@ func _ready() -> void:
 			# Randomly walk in these directions
 			var directions = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 			head_coords += directions.pick_random()
+
+# TODO: Remove this. This reloads the scene every time R is pressed to debug
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("DEBUG_reload_scene"):
+		get_tree().reload_current_scene()
