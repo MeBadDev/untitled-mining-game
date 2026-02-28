@@ -1,6 +1,9 @@
 extends Sprite2D
 var summonableenemies ={
-	"flight" =  {0:preload("res://srcs/scenes/tower defense/enemy.tscn"),1:5,2:200}
+	"flight" =  {0:preload("res://srcs/scenes/tower defense/enemy.tscn"),1:5,2:250}
+}
+var summonabletower = {
+	"test" = {0:preload("res://srcs/scenes/tower defense/tower.tscn"),1:5,2:200,3:0.8}
 }
 #enemy stat formatting = {0:enemy itself,1:damage,2:speed}
 var health = 100
@@ -18,6 +21,7 @@ func _ready() -> void:
 		2:0.5
 		}:[2]
 		}
+	summontower(summonabletower["test"],Vector2(0,0))
 	spawnenemywave(enemylist)
 	#while health >= 100:
 	pass
@@ -63,5 +67,11 @@ func summonenemy(enemya):
 	print(health)
 	enemy.queue_free()
 	
+func summontower(towera,towerposition):
+	var tower = towera[0].instantiate()
+	add_child(tower)
+	tower.position = towerposition
+	print(tower.name, tower.position)
+
 func _process(delta: float) -> void:
 	pass

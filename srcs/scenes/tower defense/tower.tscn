@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cig6mmp4fvuft"]
+
+[ext_resource type="Texture2D" uid="uid://dnmo2r2arb3h3" path="res://icon.svg" id="1_ucxyl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gy0b0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ucxyl")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Tower" type="AnimatedSprite2D" unique_id=1300252891]
+z_index = 4
+sprite_frames = SubResource("SpriteFrames_gy0b0")
+frame_progress = 1.0
