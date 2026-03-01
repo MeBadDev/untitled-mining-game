@@ -9,3 +9,7 @@ You can play it on itch.io [here](https://mebaddev.itch.io/untitled-mining-game)
 * [TotusLotus](https://totuslotus.itch.io/pixel-coins): Animated pixel coins, although we did not used the animated part
 * [Safwan](https://github.com/abdul-rahman-safwan): Idea guy, programming
 * [MeBadDev](https://mebaddev.net) (me :D): programming
+
+
+## Other stuff
+Hey, I'm MeBadDev. I'd like to work on this as my own little personal project, but it's a bit hard when I can't control the repo settings. I'll start my own repo and [post stuffs there!](https://github.com/mebaddev/untitled-mining-game)
