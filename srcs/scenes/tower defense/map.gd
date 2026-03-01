@@ -1,13 +1,13 @@
 extends Sprite2D
 var summonableenemies ={
-	"flight" =  {0:preload("res://srcs/scenes/tower defense/enemy.tscn"),1:5,2:100}
+	"flight" =  {0:preload("res://srcs/scenes/tower defense/enemy.tscn"),1:5,2:100,3:10}
 }
 var summonabletower = {
-	"test" = {0:preload("res://srcs/scenes/tower defense/tower.tscn"),1:5,2:300,3:0.8}
+	"Tower" = {0:preload("res://srcs/scenes/tower defense/tower.tscn"),1:5,2:200,3:0.5}
 }
 var alltowers = []
 var allenemies = []
-#enemy stat formatting = {0:enemy itself,1:damage,2:speed}
+#enemy stat formatting = {0:enemy scene itself,1:damage,2:speed,3:health}
 var health = 100
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -23,16 +23,14 @@ func _ready() -> void:
 		2:0.5
 		}:[2]
 		}
-	summontower(summonabletower["test"],Vector2(0,0))
+	summontower(summonabletower["Tower"],Vector2(0,0))
 	spawnenemywave(enemylist)
 	#while health >= 100:
 	pass
 #enemylist format {{0:enemy(string),1:amount to summon(integer),2:timer between(float)}:[wavenumber]}
 #}
 func spawnenemywave(enemylist):
-	print(enemylist)
 	for enemytosummon in enemylist:
-		print(enemytosummon)
 		var enemyname = enemytosummon[0]
 		var amount =  enemytosummon[1]
 		var timer =  enemytosummon[2]
@@ -46,7 +44,7 @@ func summonenemy(enemya):
 	var waypointnum = 0
 	var tween
 	add_child(enemy)
-	allenemies.insert(allenemies.size(),[enemy,0])
+	allenemies.insert(allenemies.size(),[enemy,0,enemya[2],enemya[3]])
 	enemy.position = $"../Waypoints/1".position
 	for waypoint in $"../Waypoints".get_children():	
 		if tween:
@@ -55,9 +53,9 @@ func summonenemy(enemya):
 		waypointnum +=1
 		for i in range(allenemies.size()):
 			if allenemies[i][0] == enemy:
-				allenemies.set(i,[enemy,waypointnum])
+				allenemies.set(i,[enemy,waypointnum,allenemies[i][2],allenemies[i][3]])
 		tween = create_tween()
-		if waypointnum <= $"../Waypoints".get_children().size():
+		if waypointnum <= $"../Waypoints".get_children().size() and enemy != null:
 			var distancebetween = enemy.position.distance_to($"../Waypoints".find_child(str(waypointnum)).position)
 			#distance between enemy and next waypoint
 			var speed = enemya[2]
@@ -69,44 +67,63 @@ func summonenemy(enemya):
 			await get_tree().create_timer(time).timeout
 	var enemydamage = enemya[1]
 	#amount of damage enemy does to base
-	health -=enemydamage
-	print(health)
-	for i in range(allenemies.size()-1):
-		print(allenemies,"   ",i)
+	var enemtokill
+	for i in range(0,allenemies.size()):
 		if allenemies[i][0] == enemy:
-			allenemies.remove_at(i)
-	print(allenemies)
-	enemy.queue_free()
+			enemtokill = i
+	if enemy != null:
+		health -=enemydamage		
+		print(health)
+		allenemies.remove_at(enemtokill)
+		enemy.queue_free()
 	
+func damageenemy(enemy,damage):
+	var enemytokill
+	for i in range(0,allenemies.size()):
+		if allenemies[i][0] == enemy:
+			allenemies[i][3] -= damage
+			if allenemies[i][3] <= 0:
+				enemytokill = i
+				#print(allenemies[i][3])
+	if enemytokill != null:
+		allenemies[enemytokill][0].queue_free()
+		allenemies.remove_at(enemytokill)
 func summontower(towera,towerposition):
 	var tower = towera[0].instantiate()
 	add_child(tower)
 	tower.position = towerposition
-	alltowers.insert(alltowers.size(),tower)
+	alltowers.insert(alltowers.size(),[tower,towera[1],towera[2],towera[3]])
 	var range = towera[2]
 	var firerate = towera[3]
-	while tower:
+	while tower != null:
 		target(tower,range)
 		await get_tree().create_timer(firerate).timeout
 func target(tower,range):
 	var besttarget
 	var bestvalue
 	var bestvalue2
+	var towerstats
+	for i in range(alltowers.size()):
+			if alltowers[i][0] == tower:
+				towerstats = alltowers[i]
 	for enem in allenemies:
 		if enem[0] != null:
-			if bestvalue == null: 
-				bestvalue = enem[1]
+			var distancetotower = enem[0].position.distance_to(tower.position)
+			if distancetotower <= towerstats[2]:
+				if bestvalue == null: 
+					bestvalue = enem[1]
 				#print(bestvalue, " ",enem[1])
-			if enem[1] >= bestvalue:
-				bestvalue = enem[1]
-				var distancebetween = enem[0].position.distance_to($"../Waypoints".find_child(str(enem[1])).position)
-				if bestvalue2 == null:
-					bestvalue2 = distancebetween
-				if distancebetween<=bestvalue2:
-					bestvalue2 = distancebetween
-					besttarget = enem[0]
+				if enem[1] >= bestvalue:
+					bestvalue = enem[1]
+					var distancebetween = enem[0].position.distance_to($"../Waypoints".find_child(str(enem[1])).position)
+					if bestvalue2 == null:
+						bestvalue2 = distancebetween
+					if distancebetween<=bestvalue2:
+						bestvalue2 = distancebetween
+						besttarget = enem[0]
 					#print(bestvalue, "  ",bestvalue2,"  ",besttarget)
 	if besttarget != null:
-		tower.look_at(besttarget.position)
+		#tower.look_at(besttarget.position)
+		damageenemy(besttarget,towerstats[1])
 func _process(delta: float) -> void:
 	pass
