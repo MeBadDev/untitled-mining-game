@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bcg1vbpbguwfq"]
+
+[ext_resource type="Texture2D" uid="uid://cgf20fxea2wm0" path="res://srcs/assets/tower defense assets/towers.png" id="1_i5e6y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7w40x"]
+atlas = ExtResource("1_i5e6y")
+region = Rect2(41, 0, 41, 42)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sjaug"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7w40x")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Bomb" type="AnimatedSprite2D" unique_id=2104605310]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_sjaug")

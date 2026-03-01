@@ -7,6 +7,7 @@
 [node name="Map" type="Node" unique_id=323334832]
 
 [node name="map" type="Sprite2D" parent="." unique_id=1368592208]
+texture_filter = 1
 texture = ExtResource("1_d4ned")
 script = ExtResource("2_en2bw")
 

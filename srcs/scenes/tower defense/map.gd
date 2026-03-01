@@ -3,7 +3,9 @@ var summonableenemies ={
 	"flight" =  {0:preload("res://srcs/scenes/tower defense/enemy.tscn"),1:5,2:100,3:10}
 }
 var summonabletower = {
-	"Tower" = {0:preload("res://srcs/scenes/tower defense/tower.tscn"),1:5,2:200,3:0.5}
+	"Archer" = {0:preload("res://srcs/scenes/tower defense/archer.tscn"),1:5,2:150,3:0.75},
+	"Mage" = {0:preload("res://srcs/scenes/tower defense/mage.tscn"),1:60,2:300,3:4},
+	"Bomb" = {0:preload("res://srcs/scenes/tower defense/bomb.tscn"),1:180,2:100,3:2.5}
 }
 var alltowers = []
 var allenemies = []
@@ -23,7 +25,7 @@ func _ready() -> void:
 		2:0.5
 		}:[2]
 		}
-	summontower(summonabletower["Tower"],Vector2(0,0))
+	summontower(summonabletower["Bomb"],Vector2(0,0))
 	spawnenemywave(enemylist)
 	#while health >= 100:
 	pass
@@ -72,7 +74,7 @@ func summonenemy(enemya):
 		if allenemies[i][0] == enemy:
 			enemtokill = i
 	if enemy != null:
-		health -=enemydamage		
+		health -=enemydamage
 		print(health)
 		allenemies.remove_at(enemtokill)
 		enemy.queue_free()
@@ -124,6 +126,15 @@ func target(tower,range):
 					#print(bestvalue, "  ",bestvalue2,"  ",besttarget)
 	if besttarget != null:
 		#tower.look_at(besttarget.position)
-		damageenemy(besttarget,towerstats[1])
+		if tower.name == "Bomb":
+			for enem in allenemies:
+				var bombdistance = besttarget.position.distance_to(enem[0].position)
+				if bombdistance <= 50:
+					damageenemy(enem[0],towerstats[1])
+					#enem[3]-=towerstats[1]
+					
+		else:
+			damageenemy(besttarget,towerstats[1])
 func _process(delta: float) -> void:
 	pass
+ 
