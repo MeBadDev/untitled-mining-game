@@ -6,51 +6,28 @@
 [ext_resource type="Script" uid="uid://brmvo6166526x" path="res://srcs/scenes/shop/item_container.gd" id="3_n6h10"]
 [ext_resource type="Texture2D" uid="uid://bj2onu6v7kt1r" path="res://srcs/assets/coin.png" id="3_pqaii"]
 [ext_resource type="Script" uid="uid://c68ct4fh6gptu" path="res://srcs/resources/shop-items/shop-item.gd" id="4_y4dfl"]
-[ext_resource type="Script" uid="uid://lmtog8pfwf6n" path="res://srcs/resources/shop-items/tower-items.gd" id="6_5y2gf"]
 [ext_resource type="Texture2D" uid="uid://b6v3hdnvftav5" path="res://srcs/assets/blocks/cave_vines.png" id="6_6qam2"]
-[ext_resource type="Texture2D" uid="uid://cgf20fxea2wm0" path="res://srcs/assets/tower defense assets/towers.png" id="6_vfnj7"]
+[ext_resource type="Resource" uid="uid://boku7np4oyuq0" path="res://srcs/resources/shop-items/archer_tower.tres" id="6_wjty3"]
+[ext_resource type="Resource" uid="uid://bviwuubfkx4fa" path="res://srcs/resources/shop-items/mage_tower.tres" id="7_g8fdu"]
+[ext_resource type="Resource" uid="uid://bq6w7xgqu2uge" path="res://srcs/resources/shop-items/explosive_tower.tres" id="8_wjty3"]
+[ext_resource type="Script" uid="uid://bqsw0x3tsxv2o" path="res://srcs/resources/shop-items/mine_cooldown_reduce.gd" id="9_g8fdu"]
+[ext_resource type="Texture2D" uid="uid://duobbuuj4tgfs" path="res://srcs/assets/PNG/Levels.png" id="9_ghtjf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ey7jp"]
 atlas = ExtResource("1_6qb8l")
 region = Rect2(8, 0, 112, 148)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wjty3"]
-atlas = ExtResource("6_vfnj7")
-region = Rect2(49, 50, 24, 30)
+[sub_resource type="AtlasTexture" id="AtlasTexture_idbmj"]
+atlas = ExtResource("9_ghtjf")
+region = Rect2(87, 193, 9, 14)
 
-[sub_resource type="Resource" id="Resource_vfnj7"]
-script = ExtResource("6_5y2gf")
+[sub_resource type="Resource" id="Resource_ghtjf"]
+script = ExtResource("9_g8fdu")
 price = 500
-name = "Archer Tower"
-description = "Does decent damage and have decent fire rate. Average range."
-icon = SubResource("AtlasTexture_wjty3")
-metadata/_custom_type_script = "uid://lmtog8pfwf6n"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vfnj7"]
-atlas = ExtResource("6_vfnj7")
-region = Rect2(49, 98, 24, 31)
-
-[sub_resource type="Resource" id="Resource_wjty3"]
-script = ExtResource("6_5y2gf")
-type = 1
-price = 1500
-name = "Mage Tower"
-description = "Slow fire rate but hard hitting. Very high range."
-icon = SubResource("AtlasTexture_vfnj7")
-metadata/_custom_type_script = "uid://lmtog8pfwf6n"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_g8fdu"]
-atlas = ExtResource("6_vfnj7")
-region = Rect2(49, 3, 24, 30)
-
-[sub_resource type="Resource" id="Resource_g8fdu"]
-script = ExtResource("6_5y2gf")
-type = 2
-price = 5000
-name = "Explosive Tower"
-description = "Very low range and low fire rate, but does damage in a group"
-icon = SubResource("AtlasTexture_g8fdu")
-metadata/_custom_type_script = "uid://lmtog8pfwf6n"
+name = "Reduce Mine Cooldown"
+description = "Reduce mine cooldown significantly."
+icon = SubResource("AtlasTexture_idbmj")
+metadata/_custom_type_script = "uid://bqsw0x3tsxv2o"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5y2gf"]
 atlas = ExtResource("1_6qb8l")
@@ -202,11 +179,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="ItemContainer" type="GridContainer" parent="Shop/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer" unique_id=794194454]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 columns = 5
 script = ExtResource("3_n6h10")
-avaliable_items = Array[ExtResource("4_y4dfl")]([SubResource("Resource_vfnj7"), SubResource("Resource_wjty3"), SubResource("Resource_g8fdu")])
+avaliable_items = Array[ExtResource("4_y4dfl")]([ExtResource("6_wjty3"), ExtResource("7_g8fdu"), ExtResource("8_wjty3"), SubResource("Resource_ghtjf")])
 
 [node name="ItemTemplate" type="PanelContainer" parent="Shop/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/ItemContainer" unique_id=193023022]
 visible = false
@@ -224,6 +202,7 @@ theme_override_constants/margin_bottom = 4
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_pqaii")
+icon_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Shop/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1417550411]
 layout_mode = 2
@@ -249,7 +228,7 @@ layout_mode = 2
 size_flags_vertical = 3
 texture = SubResource("AtlasTexture_pqaii")
 expand_mode = 2
-stretch_mode = 4
+stretch_mode = 5
 
 [node name="ItemNameLabel" type="Label" parent="Shop/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1723710645]
 unique_name_in_owner = true

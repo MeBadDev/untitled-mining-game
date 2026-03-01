@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TowerShopItem" format=3 uid="uid://boku7np4oyuq0"]
+
+[ext_resource type="Texture2D" uid="uid://cgf20fxea2wm0" path="res://srcs/assets/tower defense assets/towers.png" id="1_ypbo8"]
+[ext_resource type="Script" uid="uid://lmtog8pfwf6n" path="res://srcs/resources/shop-items/tower-items.gd" id="2_e8kxv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjty3"]
+atlas = ExtResource("1_ypbo8")
+region = Rect2(49, 50, 24, 30)
+
+[resource]
+script = ExtResource("2_e8kxv")
+price = 500
+name = "Archer Tower"
+description = "Does decent damage and have decent fire rate. Average range."
+icon = SubResource("AtlasTexture_wjty3")
+metadata/_custom_type_script = "uid://lmtog8pfwf6n"

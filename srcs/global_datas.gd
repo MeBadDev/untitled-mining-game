@@ -1,17 +1,19 @@
 extends Node
 
-var money :int = 0
-var block_mine_cooldown := 0.1:
+var money :int = 100000
+var block_mine_cooldown := 0.15:
 	set(value):
+		block_mine_cooldown = value
 		mine_cooldown_changed.emit()
 
+var block_mine_cooldown_tier = 0
 var towers_in_inventory :Dictionary[Tower.TOWER_TYPE,int] = {
 	Tower.TOWER_TYPE.ARCHER: 0,
 	Tower.TOWER_TYPE.MAGE: 0,
 	Tower.TOWER_TYPE.EXPLOSIVE: 0
 }:
-	# For example, {Tower.TOWER_TYPE.MAGE, 4} means 4 mage towers
 	set(value):
+		towers_in_inventory = value
 		towers_amount_changed.emit()
 	
 signal towers_amount_changed

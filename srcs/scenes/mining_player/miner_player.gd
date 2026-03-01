@@ -41,3 +41,4 @@ func _process(delta: float) -> void:
 			var collision_point = mining_layer.to_local($RayCast2D.get_collision_point())
 			mining_layer.mine_cell(mining_layer.local_to_map(collision_point - (ray_normal * 2)))
 			mine_cooldown = GlobalDatas.block_mine_cooldown
+			print(mine_cooldown)

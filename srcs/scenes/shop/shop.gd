@@ -7,27 +7,30 @@ extends Control
 
 var current_signal :int = -1
 var is_shop_open := false
-func _on_item_container_item_selected(item: ShopItem) -> void:
+
+func update_shop_entry(item: ShopItem):
 	if item_buy_button.is_connected("pressed", _on_buy_button_pressed):
-		item_buy_button.disconnect("pressed", _on_buy_button_pressed)
+			item_buy_button.disconnect("pressed", _on_buy_button_pressed)
 	item_name_display.text = item.name
 	item_price_display.text = str(GlobalDatas.format_number(item.price))
 	item_description_display.text = item.description
 	item_icon_display.texture = item.icon
 	current_signal = item_buy_button.pressed.connect(_on_buy_button_pressed.bind(item))
 	
+func _on_item_container_item_selected(item: ShopItem) -> void:
+	update_shop_entry(item)
 
 func _on_buy_button_pressed(item: ShopItem):
 	var players_money := GlobalDatas.get_money()
 	if players_money >= item.price:
-		item.brought()
 		GlobalDatas.set_money(players_money - item.price)
+		item.brought()
 	else:
 		$NotEnough.show()
-		
 		get_tree().create_timer(1.5).timeout.connect($NotEnough.hide)
+	update_shop_entry(item)
 func _unhandled_input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("open_shop") and not $AnimationPlayer.is_playing():
+	if Input.is_action_just_released("open_shop") and not $AnimationPlayer.is_playing():
 		if not is_shop_open:
 			$AnimationPlayer.play("fly")
 		else:
