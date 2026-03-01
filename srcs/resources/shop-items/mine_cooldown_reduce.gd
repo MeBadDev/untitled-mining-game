@@ -32,3 +32,8 @@ func brought():
 		price = price_tiers[GlobalDatas.block_mine_cooldown_tier]
 	else:
 		is_sold_out = true
+
+
+func reset() -> void:
+	super()
+	price = price_tiers[0]

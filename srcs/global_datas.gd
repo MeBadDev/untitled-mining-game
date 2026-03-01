@@ -38,6 +38,25 @@ signal cave_in_requested
 signal earthquake_requested
 signal auto_miner_start_requested
 signal gold_rush_started
+signal rebirth_reset_requested
+
+
+func reset_for_rebirth() -> void:
+	block_mine_cooldown = 0.15
+	block_mine_cooldown_tier = 0
+	tnt_count = 0
+	extra_reach = 0
+	lucky_strike_tier = 0
+	coin_multiplier_tier = 0
+	gold_rush_active = false
+	bedrock_breakable = false
+	drill_charge_count = 0
+	magnet_count = 0
+	towers_in_inventory = {
+		Tower.TOWER_TYPE.ARCHER: 0,
+		Tower.TOWER_TYPE.MAGE: 0,
+		Tower.TOWER_TYPE.EXPLOSIVE: 0,
+	}
 
 func add_money(amount: int):
 	money += amount

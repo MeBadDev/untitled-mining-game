@@ -18,3 +18,8 @@ func brought() -> void:
 		price = price_tiers[next_tier]
 	else:
 		is_sold_out = true
+
+
+func reset() -> void:
+	super()
+	price = price_tiers[0]

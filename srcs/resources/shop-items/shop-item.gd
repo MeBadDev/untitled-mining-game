@@ -11,3 +11,7 @@ signal on_brought
 
 func brought():
 	print("Item '%s' brought!" % name)
+
+
+func reset() -> void:
+	is_sold_out = false

@@ -8,6 +8,7 @@ signal item_selected(item: ShopItem)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	GlobalDatas.rebirth_reset_requested.connect(_on_rebirth_reset)
 	for items in avaliable_items:
 		var new_item := item_template.duplicate(true)
 		var new_style :StyleBoxTexture = template_texture_resource.duplicate(true)
@@ -22,3 +23,8 @@ func _ready() -> void:
 
 func _on_item_pressed(item: ShopItem) -> void:
 	item_selected.emit(item)
+
+
+func _on_rebirth_reset() -> void:
+	for item in avaliable_items:
+		item.reset()

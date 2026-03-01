@@ -59,29 +59,34 @@ limit_bottom = 2504
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=822720224]
 
 [node name="CoinDisplay" type="Panel" parent="CanvasLayer" unique_id=1626432430]
-offset_right = 101.0
-offset_bottom = 48.0
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 32.0
+grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_5n308")
 script = ExtResource("2_waeh3")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/CoinDisplay" unique_id=718351619]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -24.0
+offset_right = 24.0
+offset_bottom = 35.0
 grow_horizontal = 2
-grow_vertical = 2
+alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/CoinDisplay/HBoxContainer" unique_id=1231704815]
 texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 4
 texture = SubResource("AtlasTexture_pn33p")
 stretch_mode = 4
 
 [node name="CoinDisplay" type="Label" parent="CanvasLayer/CoinDisplay/HBoxContainer" unique_id=620446537]
 layout_mode = 2
-size_flags_horizontal = 3
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 16
 theme_override_fonts/font = ExtResource("3_lvuuf")

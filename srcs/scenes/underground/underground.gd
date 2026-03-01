@@ -159,6 +159,10 @@ func _mine_scaled(coords: Vector2i, value_scale: float) -> void:
 
 
 func reset_mine() -> void:
+	if _auto_miner_timer != null:
+		_auto_miner_timer.stop()
+		_auto_miner_timer.queue_free()
+		_auto_miner_timer = null
 	cave_noise.seed = randi()
 	ore_noise.seed = randi()
 	for x in range(WIDTH):
