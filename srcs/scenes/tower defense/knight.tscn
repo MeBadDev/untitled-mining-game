@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cx0uliyg5ps4m"]
+
+[ext_resource type="Texture2D" uid="uid://c3m0nnsh7i8dy" path="res://srcs/assets/tower defense assets/characters.png" id="1_hkvej"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xqx5i"]
+atlas = ExtResource("1_hkvej")
+region = Rect2(30, 0, 15, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h5u2e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xqx5i")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="knight" type="Node2D" unique_id=2124769893]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=544844989]
+z_index = 3
+texture_filter = 1
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_h5u2e")

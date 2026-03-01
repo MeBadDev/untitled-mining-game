@@ -18,5 +18,6 @@ animations = [{
 }]
 
 [node name="Bomb" type="AnimatedSprite2D" unique_id=2104605310]
+z_index = 5
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_sjaug")

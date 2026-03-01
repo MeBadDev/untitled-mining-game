@@ -54,3 +54,13 @@ scale = Vector2(0.3984375, 0.359375)
 texture = ExtResource("3_f1emq")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=895142513]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=905422086]
+layer = 200
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=1689455765]
+offset_left = -328.0
+offset_top = -222.0
+offset_right = -254.0
+offset_bottom = -191.0
+text = "Archer:0"

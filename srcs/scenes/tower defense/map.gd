@@ -1,11 +1,15 @@
 extends Sprite2D
 var summonableenemies ={
-	"flight" =  {0:preload("res://srcs/scenes/tower defense/enemy.tscn"),1:5,2:100,3:10}
+	"Goblin" =  {0:preload("res://srcs/scenes/tower defense/goblin.tscn"),1:5,2:100,3:10},
+	"Slime" = {0:preload("res://srcs/scenes/tower defense/slime.tscn"),1:2,2:175,3:5},
+	"Knight" = {0:preload("res://srcs/scenes/tower defense/knight.tscn"),1:10,2:60,3:100},
+	"Thief" = {0:preload("res://srcs/scenes/tower defense/thief.tscn"),1:25,2:225,3:50},
+	"FlightBall" = {0:preload("res://srcs/scenes/tower defense/flight.tscn"),1:100,2:40,3:10000}
 }
 var summonabletower = {
-	"Archer" = {0:preload("res://srcs/scenes/tower defense/archer.tscn"),1:5,2:150,3:0.75},
+	"Archer" = {0:preload("res://srcs/scenes/tower defense/archer.tscn"),1:5,2:160,3:0.75},
 	"Mage" = {0:preload("res://srcs/scenes/tower defense/mage.tscn"),1:60,2:300,3:4},
-	"Bomb" = {0:preload("res://srcs/scenes/tower defense/bomb.tscn"),1:180,2:100,3:2.5}
+	"Bomb" = {0:preload("res://srcs/scenes/tower defense/bomb.tscn"),1:150,2:100,3:2.5}
 }
 var alltowers = []
 var allenemies = []
@@ -13,22 +17,38 @@ var allenemies = []
 var health = 100
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var enemylist = {
-		{
-		0:"flight",
-		1:30,
-		2:0.2
-		}:[1]
-		,{
-		0:"flight",
-		1:10,
-		2:0.5
-		}:[2]
-		}
-	summontower(summonabletower["Bomb"],Vector2(0,0))
-	spawnenemywave(enemylist)
+	var wavenum = 0
+	while health > -1000000:
+		wavenum +=1
+		await get_tree().create_timer(20.0).timeout
+		var enemylist = []
+		#	[
+		#	"Goblin",
+		#	30,
+		#	0.2
+		#	]
+		#	,[
+		#	"Goblin",
+		#	10,
+		#	0.5
+		#	]
+		#	]
+		if wavenum%2 == 1:
+			enemylist.insert(enemylist.size(),["Goblin",clamp(wavenum*4*0.5,4,20),clamp(2/wavenum,0.4,1)])
+		elif wavenum%2 == 0:
+			enemylist.insert(enemylist.size(),["Slime",clamp(wavenum*5*0.5,5,25),clamp(1.5/wavenum,0.15,0.8)])
+		if wavenum%5 == 0:
+			enemylist.insert(enemylist.size(),["Knight",clamp(wavenum/5,1,10),clamp(10/wavenum,0.8,2)])
+		if wavenum%8 == 0:
+			enemylist.insert(enemylist.size(),["Thief",clamp(wavenum/8,1,5),clamp(15/wavenum,0.15,2)])
+		if wavenum%10 == 0:
+			enemylist.insert(enemylist.size(),["Knight",clamp(wavenum/5,1,10),clamp(20/wavenum,0.8,2)])
+		if wavenum%16 == 0:
+			enemylist.insert(enemylist.size(),["FlightBall",clamp(wavenum/16,1,1),clamp(30/wavenum,0.15,2)])
+		#summontower(summonabletower["Bomb"],Vector2(0,0))
+		await spawnenemywave(enemylist)
+		
 	#while health >= 100:
-	pass
 #enemylist format {{0:enemy(string),1:amount to summon(integer),2:timer between(float)}:[wavenumber]}
 #}
 func spawnenemywave(enemylist):
@@ -38,8 +58,7 @@ func spawnenemywave(enemylist):
 		var timer =  enemytosummon[2]
 		for i in range(amount):
 			await get_tree().create_timer(timer).timeout
-			summonenemy(summonableenemies[enemyname])	
-	pass
+			summonenemy(summonableenemies[enemyname])
 
 func summonenemy(enemya):
 	var enemy = enemya[0].instantiate()
@@ -75,7 +94,7 @@ func summonenemy(enemya):
 			enemtokill = i
 	if enemy != null:
 		health -=enemydamage
-		print(health)
+	#	print(health)
 		allenemies.remove_at(enemtokill)
 		enemy.queue_free()
 	
@@ -127,12 +146,22 @@ func target(tower,range):
 	if besttarget != null:
 		#tower.look_at(besttarget.position)
 		if tower.name == "Bomb":
+			var killlist = []
 			for enem in allenemies:
 				var bombdistance = besttarget.position.distance_to(enem[0].position)
 				if bombdistance <= 50:
-					damageenemy(enem[0],towerstats[1])
-					#enem[3]-=towerstats[1]
-					
+					#damageenemy(enem[0],towerstats[1])
+					enem[3]-=towerstats[1]
+					if enem[3] <= 0:
+						killlist.insert(killlist.size(),enem[0])
+			for i in killlist:
+				var kill
+				for v in range(allenemies.size()):
+					if allenemies[v][0] == i:
+						kill = v
+				if kill!= null:
+					allenemies[kill][0].queue_free()
+					allenemies.remove_at(kill)
 		else:
 			damageenemy(besttarget,towerstats[1])
 func _process(delta: float) -> void:

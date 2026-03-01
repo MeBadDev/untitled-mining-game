@@ -18,6 +18,7 @@ animations = [{
 }]
 
 [node name="mage" type="AnimatedSprite2D" unique_id=1732969725]
+z_index = 5
 texture_filter = 1
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_qn0hn")
