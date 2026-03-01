@@ -1,10 +1,8 @@
 [gd_resource type="Resource" script_class="TowerShopItem" format=3 uid="uid://bviwuubfkx4fa"]
 
-[ext_resource type="Texture2D" uid="uid://cgf20fxea2wm0" path="res://srcs/assets/tower defense assets/towers.png" id="1_503gp"]
 [ext_resource type="Script" uid="uid://lmtog8pfwf6n" path="res://srcs/resources/shop-items/tower-items.gd" id="2_a6vk5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vfnj7"]
-atlas = ExtResource("1_503gp")
 region = Rect2(49, 98, 24, 31)
 
 [resource]

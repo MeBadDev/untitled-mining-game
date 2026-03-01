@@ -4,14 +4,32 @@
 [ext_resource type="Texture2D" uid="uid://b5r6htdpaafnu" path="res://srcs/assets/PNG/Shop.png" id="1_6qb8l"]
 [ext_resource type="FontFile" uid="uid://ckbs8thffuy58" path="res://srcs/assets/fonts/Jersey10-Regular.ttf" id="2_ey7jp"]
 [ext_resource type="Script" uid="uid://brmvo6166526x" path="res://srcs/scenes/shop/item_container.gd" id="3_n6h10"]
-[ext_resource type="Texture2D" uid="uid://bj2onu6v7kt1r" path="res://srcs/assets/coin.png" id="3_pqaii"]
 [ext_resource type="Script" uid="uid://c68ct4fh6gptu" path="res://srcs/resources/shop-items/shop-item.gd" id="4_y4dfl"]
 [ext_resource type="Texture2D" uid="uid://b6v3hdnvftav5" path="res://srcs/assets/blocks/cave_vines.png" id="6_6qam2"]
-[ext_resource type="Resource" uid="uid://boku7np4oyuq0" path="res://srcs/resources/shop-items/archer_tower.tres" id="6_wjty3"]
-[ext_resource type="Resource" uid="uid://bviwuubfkx4fa" path="res://srcs/resources/shop-items/mage_tower.tres" id="7_g8fdu"]
-[ext_resource type="Resource" uid="uid://bq6w7xgqu2uge" path="res://srcs/resources/shop-items/explosive_tower.tres" id="8_wjty3"]
+[ext_resource type="Texture2D" uid="uid://c6bh165krje0u" path="res://srcs/assets/blocks/tnt_side.png" id="8_g8fdu"]
 [ext_resource type="Script" uid="uid://bqsw0x3tsxv2o" path="res://srcs/resources/shop-items/mine_cooldown_reduce.gd" id="9_g8fdu"]
 [ext_resource type="Texture2D" uid="uid://duobbuuj4tgfs" path="res://srcs/assets/PNG/Levels.png" id="9_ghtjf"]
+[ext_resource type="Script" uid="uid://cu66e648v1lpe" path="res://srcs/resources/shop-items/tnt_item.gd" id="11_tnt1"]
+[ext_resource type="Script" uid="uid://crggc65jq2hi4" path="res://srcs/resources/shop-items/rebirth_item.gd" id="20_rebirth"]
+[ext_resource type="Script" uid="uid://dalqgu7h7xnib" path="res://srcs/resources/shop-items/lucky_strike_item.gd" id="22_lucky"]
+[ext_resource type="Script" uid="uid://dsekgpg75kfnu" path="res://srcs/resources/shop-items/reset_mine_item.gd" id="23_reset"]
+[ext_resource type="Script" uid="uid://c5e47d8qu6i7r" path="res://srcs/resources/shop-items/rich_vein_item.gd" id="24_rich"]
+[ext_resource type="Script" uid="uid://ti1m6uc0fu0a" path="res://srcs/resources/shop-items/cave_in_item.gd" id="25_cavein"]
+[ext_resource type="Script" uid="uid://34w56b0sly2t" path="res://srcs/resources/shop-items/drill_charge_item.gd" id="26_drill"]
+[ext_resource type="Script" uid="uid://dejfdv21d3y4f" path="res://srcs/resources/shop-items/magnet_item.gd" id="27_magnet"]
+[ext_resource type="Script" uid="uid://cggjvrld0ppkw" path="res://srcs/resources/shop-items/auto_miner_item.gd" id="28_auto"]
+[ext_resource type="Script" uid="uid://cr6kd8jc4315p" path="res://srcs/resources/shop-items/coin_multiplier_item.gd" id="29_coinmult"]
+[ext_resource type="Script" uid="uid://chlyprl4o707x" path="res://srcs/resources/shop-items/earthquake_item.gd" id="30_quake"]
+[ext_resource type="Script" uid="uid://b4puj8faotaxs" path="res://srcs/resources/shop-items/bedrock_breaker_item.gd" id="31_bedrock"]
+[ext_resource type="Texture2D" uid="uid://c28jy133n3qhl" path="res://srcs/resources/coin_atlas.tres" id="31_saa0j"]
+[ext_resource type="Script" uid="uid://xjd6et81jos" path="res://srcs/resources/shop-items/gold_rush_item.gd" id="32_goldrush"]
+[ext_resource type="Texture2D" uid="uid://b2jg7c5eo2mea" path="res://srcs/assets/blocks/bedrock.png" id="40_bedrock_tex"]
+[ext_resource type="Texture2D" uid="uid://8otwha6jml37" path="res://srcs/assets/blocks/coal_ore.png" id="41_coal_tex"]
+[ext_resource type="Texture2D" uid="uid://bqp6h50j3uqjo" path="res://srcs/assets/blocks/diamond_ore.png" id="42_diamond_tex"]
+[ext_resource type="Texture2D" uid="uid://cr636axclbuw7" path="res://srcs/assets/blocks/dirt.png" id="43_dirt_tex"]
+[ext_resource type="Texture2D" uid="uid://c6fmq0mjfrhrb" path="res://srcs/assets/blocks/gold_ore.png" id="44_gold_tex"]
+[ext_resource type="Texture2D" uid="uid://cnm0sa4qk1w85" path="res://srcs/assets/blocks/iron_ore.png" id="45_iron_tex"]
+[ext_resource type="Texture2D" uid="uid://t8a62yp05w3j" path="res://srcs/assets/blocks/stone.png" id="46_stone_tex"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ey7jp"]
 atlas = ExtResource("1_6qb8l")
@@ -28,6 +46,97 @@ name = "Reduce Mine Cooldown"
 description = "Reduce mine cooldown significantly."
 icon = SubResource("AtlasTexture_idbmj")
 metadata/_custom_type_script = "uid://bqsw0x3tsxv2o"
+
+[sub_resource type="Resource" id="Resource_tnt"]
+script = ExtResource("11_tnt1")
+price = 150
+name = "TNT"
+description = "Explodes a 5x5 area around the target. Right-click to place. Yields 75% of each block's value."
+icon = ExtResource("8_g8fdu")
+
+[sub_resource type="Resource" id="Resource_rebirth"]
+script = ExtResource("20_rebirth")
+price = 50000
+name = "Rebirth"
+description = "Reset the mine and your money, but permanently multiply all block values by 1.5x. Stackable!"
+icon = ExtResource("41_coal_tex")
+
+[sub_resource type="Resource" id="Resource_lucky"]
+script = ExtResource("22_lucky")
+price = 2000
+name = "Lucky Strike"
+description = "5% chance each mined block gives double value. Upgradeable up to 20%."
+icon = ExtResource("42_diamond_tex")
+
+[sub_resource type="Resource" id="Resource_reset"]
+script = ExtResource("23_reset")
+price = 5000
+name = "Reset Mine"
+description = "Regenerate the mine with a new seed. Useful when you've mined it dry."
+icon = ExtResource("46_stone_tex")
+
+[sub_resource type="Resource" id="Resource_rich"]
+script = ExtResource("24_rich")
+price = 800
+name = "Rich Vein"
+description = "Immediately enriches the mine with extra ore spawns throughout."
+icon = ExtResource("44_gold_tex")
+
+[sub_resource type="Resource" id="Resource_cavein"]
+script = ExtResource("25_cavein")
+price = 300
+name = "Cave-In"
+description = "Fills all empty air cave pockets with stone, giving you more blocks to mine."
+icon = ExtResource("43_dirt_tex")
+
+[sub_resource type="Resource" id="Resource_drill"]
+script = ExtResource("26_drill")
+price = 75
+name = "Drill Charge"
+description = "Blasts a 1x8 tunnel straight down at the target. Left-click with F held."
+icon = ExtResource("45_iron_tex")
+
+[sub_resource type="Resource" id="Resource_magnet"]
+script = ExtResource("27_magnet")
+price = 500
+name = "Magnet"
+description = "Auto-mines all blocks in a large radius at 50% value. Press G to use."
+icon = ExtResource("31_saa0j")
+
+[sub_resource type="Resource" id="Resource_auto"]
+script = ExtResource("28_auto")
+price = 3000
+name = "Auto-Miner"
+description = "Places a drill that mines one random block every 3 seconds automatically."
+icon = ExtResource("41_coal_tex")
+
+[sub_resource type="Resource" id="Resource_coinmult"]
+script = ExtResource("29_coinmult")
+price = 1000
+name = "Coin Multiplier"
+description = "+10% to all future earnings. Stacks up to 5 times."
+icon = ExtResource("31_saa0j")
+
+[sub_resource type="Resource" id="Resource_quake"]
+script = ExtResource("30_quake")
+price = 2000
+name = "Earthquake"
+description = "Destroys 30% of remaining blocks randomly, paying 60% value on each."
+icon = ExtResource("40_bedrock_tex")
+
+[sub_resource type="Resource" id="Resource_bedrockbreak"]
+script = ExtResource("31_bedrock")
+price = 25000
+name = "Bedrock Breaker"
+description = "Permanently allows you to mine bedrock tiles for high value. One-time purchase."
+icon = ExtResource("40_bedrock_tex")
+
+[sub_resource type="Resource" id="Resource_goldrush"]
+script = ExtResource("32_goldrush")
+price = 1500
+name = "Gold Rush"
+description = "For 15 seconds, all mined blocks give gold ore value regardless of type."
+icon = ExtResource("44_gold_tex")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5y2gf"]
 atlas = ExtResource("1_6qb8l")
@@ -49,10 +158,6 @@ texture = SubResource("AtlasTexture_n6h10")
 [sub_resource type="AtlasTexture" id="AtlasTexture_pqaii"]
 atlas = ExtResource("1_6qb8l")
 region = Rect2(391, 219, 17, 17)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6o731"]
-atlas = ExtResource("3_pqaii")
-region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y4dfl"]
 atlas = ExtResource("1_6qb8l")
@@ -184,7 +289,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 columns = 5
 script = ExtResource("3_n6h10")
-avaliable_items = Array[ExtResource("4_y4dfl")]([ExtResource("6_wjty3"), ExtResource("7_g8fdu"), ExtResource("8_wjty3"), SubResource("Resource_ghtjf")])
+avaliable_items = Array[ExtResource("4_y4dfl")]([SubResource("Resource_ghtjf"), SubResource("Resource_tnt"), SubResource("Resource_rebirth"), SubResource("Resource_lucky"), SubResource("Resource_reset"), SubResource("Resource_rich"), SubResource("Resource_cavein"), SubResource("Resource_drill"), SubResource("Resource_magnet"), SubResource("Resource_auto"), SubResource("Resource_coinmult"), SubResource("Resource_quake"), SubResource("Resource_bedrockbreak"), SubResource("Resource_goldrush")])
 
 [node name="ItemTemplate" type="PanelContainer" parent="Shop/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/ItemContainer" unique_id=193023022]
 visible = false
@@ -247,7 +352,7 @@ theme_override_constants/separation = 2
 
 [node name="CoinIcon" type="TextureRect" parent="Shop/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/PriceDisplay" unique_id=1052787679]
 layout_mode = 2
-texture = SubResource("AtlasTexture_6o731")
+texture = ExtResource("31_saa0j")
 stretch_mode = 5
 
 [node name="PriceLabel" type="Label" parent="Shop/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/PriceDisplay" unique_id=1831493383]

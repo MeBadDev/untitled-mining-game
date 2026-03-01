@@ -1,12 +1,24 @@
 extends Node
 
-var money :int = 0
+var money :int = 10000000
 var block_mine_cooldown := 0.15:
 	set(value):
 		block_mine_cooldown = value
 		mine_cooldown_changed.emit()
 
 var block_mine_cooldown_tier = 0
+var tnt_count := 0:
+	set(value):
+		tnt_count = value
+		tnt_count_changed.emit()
+var rebirth_count := 0
+var extra_reach := 0
+var lucky_strike_tier := 0
+var coin_multiplier_tier := 0
+var gold_rush_active := false
+var bedrock_breakable := false
+var drill_charge_count := 0
+var magnet_count := 0
 var towers_in_inventory :Dictionary[Tower.TOWER_TYPE,int] = {
 	Tower.TOWER_TYPE.ARCHER: 0,
 	Tower.TOWER_TYPE.MAGE: 0,
@@ -19,6 +31,13 @@ var towers_in_inventory :Dictionary[Tower.TOWER_TYPE,int] = {
 signal towers_amount_changed
 signal mine_cooldown_changed
 signal money_amount_changed
+signal tnt_count_changed
+signal mine_reset_requested
+signal rich_vein_requested
+signal cave_in_requested
+signal earthquake_requested
+signal auto_miner_start_requested
+signal gold_rush_started
 
 func add_money(amount: int):
 	money += amount

@@ -51,6 +51,12 @@ func _ready() -> void:
 	ore_noise.frequency = 0.15 
 	
 	generate_world()
+	GlobalDatas.mine_reset_requested.connect(reset_mine)
+	GlobalDatas.rich_vein_requested.connect(enrich_veins)
+	GlobalDatas.cave_in_requested.connect(fill_caves)
+	GlobalDatas.earthquake_requested.connect(earthquake)
+	GlobalDatas.auto_miner_start_requested.connect(start_auto_miner)
+	GlobalDatas.gold_rush_started.connect(start_gold_rush)
 
 func generate_world() -> void:
 	for x in range(WIDTH):
@@ -79,19 +85,169 @@ func generate_world() -> void:
 				
 			set_cell(coords, final_source_id, Vector2i.ZERO)
 
+			if x == 0 or x == WIDTH  - 1:
+				set_cell(coords, tiles.bedrock.source_id, Vector2i.ZERO)
 
-func mine_cell(coords: Vector2i):
-	if get_cell_source_id(coords) == tiles.bedrock.source_id:
-		return
-	
-	if not get_cell_tile_data(coords):
-		return
-		
-	var block_worth : int = get_cell_tile_data(coords).get_custom_data("price")
-	GlobalDatas.add_money(block_worth)
-	
+const TNT_VALUE_MULTIPLIER := 0.75
+
+func _get_block_value(base_price: int) -> int:
+	var value := float(base_price)
+	if GlobalDatas.rebirth_count > 0:
+		value *= pow(1.5, GlobalDatas.rebirth_count)
+	if GlobalDatas.gold_rush_active:
+		value *= 3.0
+	if GlobalDatas.coin_multiplier_tier > 0:
+		value *= (1.0 + 0.1 * GlobalDatas.coin_multiplier_tier)
+	if GlobalDatas.lucky_strike_tier > 0:
+		var luck_chances := [0.0, 0.05, 0.1, 0.2]
+		if randf() < luck_chances[GlobalDatas.lucky_strike_tier]:
+			value *= 2.0
+	return int(value)
+
+func _spawn_particle(coords: Vector2i, worth: int) -> void:
 	var particle : CoinParticle = coin_particle.instantiate()
 	add_child(particle)
 	particle.global_position = to_global(map_to_local(coords))
-	particle.start_particle(str(block_worth))
+	particle.start_particle(str(worth))
+
+func mine_cell(coords: Vector2i):
+	if get_cell_source_id(coords) == tiles.bedrock.source_id:
+		if not GlobalDatas.bedrock_breakable:
+			return
+		var block_worth := _get_block_value(1000)
+		GlobalDatas.add_money(block_worth)
+		_spawn_particle(coords, block_worth)
+		erase_cell(coords)
+		return
+
+	if not get_cell_tile_data(coords):
+		return
+
+	var base_worth : int = get_cell_tile_data(coords).get_custom_data("price")
+	var block_worth := _get_block_value(base_worth)
+	GlobalDatas.add_money(block_worth)
+	_spawn_particle(coords, block_worth)
 	erase_cell(coords)
+
+func explode_area(center: Vector2i, radius: int = 2) -> void:
+	for dx in range(-radius, radius + 1):
+		for dy in range(-radius, radius + 1):
+			_mine_cell_tnt(Vector2i(center.x + dx, center.y + dy))
+
+func _mine_cell_tnt(coords: Vector2i) -> void:
+	if get_cell_source_id(coords) == tiles.bedrock.source_id:
+		return
+	if not get_cell_tile_data(coords):
+		return
+	var base_worth := int(get_cell_tile_data(coords).get_custom_data("price"))
+	var block_worth := int(_get_block_value(base_worth) * TNT_VALUE_MULTIPLIER)
+	GlobalDatas.add_money(block_worth)
+	_spawn_particle(coords, block_worth)
+	erase_cell(coords)
+
+
+func _mine_scaled(coords: Vector2i, value_scale: float) -> void:
+	if get_cell_source_id(coords) == tiles.bedrock.source_id:
+		return
+	if not get_cell_tile_data(coords):
+		return
+	var base_worth := int(get_cell_tile_data(coords).get_custom_data("price"))
+	var block_worth := int(_get_block_value(base_worth) * value_scale)
+	GlobalDatas.add_money(block_worth)
+	_spawn_particle(coords, block_worth)
+	erase_cell(coords)
+
+
+func reset_mine() -> void:
+	cave_noise.seed = randi()
+	ore_noise.seed = randi()
+	for x in range(WIDTH):
+		for y in range(top_layer, top_layer + DEPTH):
+			erase_cell(Vector2i(x, y))
+	generate_world()
+
+
+func enrich_veins() -> void:
+	for x in range(WIDTH):
+		for y in range(top_layer, top_layer + DEPTH - 1):
+			var coords := Vector2i(x, y)
+			if get_cell_source_id(coords) != tiles.stone.source_id:
+				continue
+			if randf() > 0.35:
+				continue
+			var depth_ratio := float(y - top_layer) / float(DEPTH)
+			var roll := randf()
+			var new_source: int
+			if depth_ratio >= 0.75 and roll < 0.3:
+				new_source = tiles.diamond_ore.source_id
+			elif depth_ratio >= 0.5 and roll < 0.4:
+				new_source = tiles.gold_ore.source_id
+			elif depth_ratio >= 0.2 and roll < 0.5:
+				new_source = tiles.iron_ore.source_id
+			else:
+				new_source = tiles.coal_ore.source_id
+			set_cell(coords, new_source, Vector2i.ZERO)
+
+
+func fill_caves() -> void:
+	for x in range(WIDTH):
+		for y in range(top_layer, top_layer + DEPTH - 1):
+			var coords := Vector2i(x, y)
+			if not get_cell_tile_data(coords):
+				set_cell(coords, tiles.stone.source_id, Vector2i.ZERO)
+
+
+func earthquake() -> void:
+	var all_cells: Array[Vector2i] = []
+	for x in range(WIDTH):
+		for y in range(top_layer, top_layer + DEPTH):
+			var coords := Vector2i(x, y)
+			if get_cell_tile_data(coords) and get_cell_source_id(coords) != tiles.bedrock.source_id:
+				all_cells.append(coords)
+	all_cells.shuffle()
+	var destroy_count := int(all_cells.size() * 0.3)
+	for i in range(destroy_count):
+		_mine_scaled(all_cells[i], 0.6)
+
+
+func drill_down(start: Vector2i) -> void:
+	for i in range(8):
+		mine_cell(Vector2i(start.x, start.y + i))
+
+
+func magnet_mine(center_world: Vector2, radius: int = 5) -> void:
+	var center_map := local_to_map(to_local(center_world))
+	for dx in range(-radius, radius + 1):
+		for dy in range(-radius, radius + 1):
+			if sqrt(float(dx * dx + dy * dy)) <= radius:
+				_mine_scaled(Vector2i(center_map.x + dx, center_map.y + dy), 0.5)
+
+
+var _auto_miner_timer: Timer = null
+
+
+func start_auto_miner() -> void:
+	if _auto_miner_timer != null:
+		return
+	_auto_miner_timer = Timer.new()
+	_auto_miner_timer.wait_time = 3.0
+	_auto_miner_timer.autostart = true
+	add_child(_auto_miner_timer)
+	_auto_miner_timer.timeout.connect(_auto_mine)
+
+
+func _auto_mine() -> void:
+	var candidates: Array[Vector2i] = []
+	for x in range(WIDTH):
+		for y in range(top_layer, top_layer + DEPTH):
+			var coords := Vector2i(x, y)
+			if get_cell_tile_data(coords) and get_cell_source_id(coords) != tiles.bedrock.source_id:
+				candidates.append(coords)
+	if candidates.is_empty():
+		return
+	mine_cell(candidates[randi() % candidates.size()])
+
+
+func start_gold_rush() -> void:
+	GlobalDatas.gold_rush_active = true
+	get_tree().create_timer(15.0).timeout.connect(func(): GlobalDatas.gold_rush_active = false)
