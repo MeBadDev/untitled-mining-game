@@ -16,6 +16,20 @@ bg_color = Color(0.17987993, 0.07724891, 0.017037757, 1)
 atlas = ExtResource("2_pn33p")
 region = Rect2(0, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxuc4"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_xxuc4"]
+device = -1
+keycode = 82
+unicode = 114
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5aab3"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_5aab3"]
+device = -1
+keycode = 69
+unicode = 101
+
 [node name="MinerPlayer" type="CharacterBody2D" unique_id=411920844]
 script = ExtResource("1_5n308")
 
@@ -85,15 +99,35 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1964206648]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1574150029]
 layout_mode = 2
 
-[node name="KeypressIndicator" parent="CanvasLayer/MarginContainer/HBoxContainer" unique_id=1106963401 instance=ExtResource("5_xxuc4")]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1964206648]
+layout_mode = 2
+
+[node name="KeypressIndicator" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1106963401 instance=ExtResource("5_xxuc4")]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
+texture = SubResource("AtlasTexture_xxuc4")
+listen_for = SubResource("InputEventKey_xxuc4")
 
-[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/HBoxContainer" unique_id=447276426]
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=447276426]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_lvuuf")
 theme_override_font_sizes/font_size = 48
 text = "Teleport to surface"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1096459993]
+layout_mode = 2
+
+[node name="KeypressIndicator" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1043459806 instance=ExtResource("5_xxuc4")]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = SubResource("AtlasTexture_5aab3")
+listen_for = SubResource("InputEventKey_5aab3")
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=976306434]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lvuuf")
+theme_override_font_sizes/font_size = 48
+text = "Shop"

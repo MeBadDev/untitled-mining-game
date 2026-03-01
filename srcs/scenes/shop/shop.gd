@@ -6,7 +6,7 @@ extends Control
 @onready var item_buy_button :Button= %BuyButton
 
 var current_signal :int = -1
-
+var is_shop_open := false
 func _on_item_container_item_selected(item: ShopItem) -> void:
 	if item_buy_button.is_connected("pressed", _on_buy_button_pressed):
 		item_buy_button.disconnect("pressed", _on_buy_button_pressed)
@@ -24,3 +24,15 @@ func _on_buy_button_pressed(item: ShopItem):
 		GlobalDatas.set_money(players_money - item.price)
 	else:
 		print("Not enough money")
+func _unhandled_input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("open_shop"):
+		if not is_shop_open:
+			$AnimationPlayer.play("fly")
+		else:
+			$AnimationPlayer.play("fly",-1,-1,true)
+		
+		is_shop_open = not is_shop_open
+
+func _on_close_button_pressed() -> void:
+	is_shop_open = false
+	$AnimationPlayer.play("fly",-1,-1,true)
