@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" uid="uid://ckbs8thffuy58" path="res://srcs/assets/fonts/Jersey10-Regular.ttf" id="2_ey7jp"]
 [ext_resource type="Script" uid="uid://brmvo6166526x" path="res://srcs/scenes/shop/item_container.gd" id="3_n6h10"]
 [ext_resource type="Texture2D" uid="uid://bj2onu6v7kt1r" path="res://srcs/assets/coin.png" id="3_pqaii"]
-[ext_resource type="Script" uid="uid://c68ct4fh6gptu" path="res://srcs/resources/shop-item.gd" id="4_y4dfl"]
+[ext_resource type="Script" uid="uid://c68ct4fh6gptu" path="res://srcs/resources/shop-items/shop-item.gd" id="4_y4dfl"]
 [ext_resource type="Texture2D" uid="uid://dnmo2r2arb3h3" path="res://icon.svg" id="5_6o731"]
 [ext_resource type="Texture2D" uid="uid://b6v3hdnvftav5" path="res://srcs/assets/blocks/cave_vines.png" id="6_6qam2"]
 

@@ -27,7 +27,7 @@ func _on_buy_button_pressed(item: ShopItem):
 		
 		get_tree().create_timer(1.5).timeout.connect($NotEnough.hide)
 func _unhandled_input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("open_shop"):
+	if Input.is_action_just_pressed("open_shop") and not $AnimationPlayer.is_playing():
 		if not is_shop_open:
 			$AnimationPlayer.play("fly")
 		else:
@@ -36,5 +36,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		is_shop_open = not is_shop_open
 
 func _on_close_button_pressed() -> void:
+	if $AnimationPlayer.is_playing():
+		return
+	if is_shop_open:
+		$AnimationPlayer.play("fly",-1,-1,true)
 	is_shop_open = false
-	$AnimationPlayer.play("fly",-1,-1,true)
