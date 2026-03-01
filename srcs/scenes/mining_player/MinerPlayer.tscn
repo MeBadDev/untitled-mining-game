@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://colxs7qp6y48u" path="res://srcs/assets/SimpleKeys/SimpleKeys/Jumbo/Dark/Spritesheets/E.png" id="7_31et1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5cbl6"]
-size = Vector2(32, 64)
+size = Vector2(24, 48)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5n308"]
 bg_color = Color(0.17987993, 0.07724891, 0.017037757, 1)
@@ -43,10 +43,10 @@ script = ExtResource("1_5n308")
 shape = SubResource("RectangleShape2D_5cbl6")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1418434469]
-offset_left = -16.0
-offset_top = -32.0
-offset_right = 16.0
-offset_bottom = 32.0
+offset_left = -12.0
+offset_top = -24.0
+offset_right = 12.0
+offset_bottom = 24.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1222606018]
 zoom = Vector2(1.5, 1.5)

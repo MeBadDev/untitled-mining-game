@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://bsaq0nu2ptfy5"]
-
-[ext_resource type="Texture2D" uid="uid://c6ihdd7as1uey" path="res://srcs/assets/tower defense assets/flight.png" id="1_g8tcj"]
-
-[node name="Flight" type="Sprite2D" unique_id=1243934402]
-texture = ExtResource("1_g8tcj")

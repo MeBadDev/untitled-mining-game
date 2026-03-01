@@ -19,16 +19,6 @@ var gold_rush_active := false
 var bedrock_breakable := false
 var drill_charge_count := 0
 var magnet_count := 0
-var towers_in_inventory :Dictionary[Tower.TOWER_TYPE,int] = {
-	Tower.TOWER_TYPE.ARCHER: 0,
-	Tower.TOWER_TYPE.MAGE: 0,
-	Tower.TOWER_TYPE.EXPLOSIVE: 0
-}:
-	set(value):
-		towers_in_inventory = value
-		towers_amount_changed.emit()
-	
-signal towers_amount_changed
 signal mine_cooldown_changed
 signal money_amount_changed
 signal tnt_count_changed
@@ -52,11 +42,6 @@ func reset_for_rebirth() -> void:
 	bedrock_breakable = false
 	drill_charge_count = 0
 	magnet_count = 0
-	towers_in_inventory = {
-		Tower.TOWER_TYPE.ARCHER: 0,
-		Tower.TOWER_TYPE.MAGE: 0,
-		Tower.TOWER_TYPE.EXPLOSIVE: 0,
-	}
 
 func add_money(amount: int):
 	money += amount

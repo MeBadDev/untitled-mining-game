@@ -12,4 +12,4 @@ You can play it on itch.io [here](https://mebaddev.itch.io/untitled-mining-game)
 
 
 ## Other stuff
-Hey, I'm MeBadDev. I worked on this thing in Campfire, and would like to continue working on it for a while as my little side project. Because I think this project will become something entirely different, I've started a new repo. You can still find the old repo on my teammate's github profile [here!](https://github.com/abdul-rahman-safwan/beneath-the-surface-clicker-tower-defense)
+Hey, I'm MeBadDev. I worked on this thing in Campfire, and would like to continue working on it for a while as my little side project. Because I think this project will become something entirely different, I've started a new repo. You can still find the old repo on my teammate's github profile [here!](https://github.com/abdul-rahman-safwan/beneath-the-surface-clicker-tower-defense) (note that it's not a tower defense)

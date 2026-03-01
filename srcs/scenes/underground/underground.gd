@@ -90,6 +90,8 @@ func generate_world() -> void:
 
 const TNT_VALUE_MULTIPLIER := 0.75
 
+const PROTECTED_CELLS := [Vector2i(33, 12), Vector2i(34, 12), Vector2i(35, 12)]
+
 func _get_block_value(base_price: int) -> int:
 	var value := float(base_price)
 	if GlobalDatas.rebirth_count > 0:
@@ -111,6 +113,8 @@ func _spawn_particle(coords: Vector2i, worth: int) -> void:
 	particle.start_particle(str(worth))
 
 func mine_cell(coords: Vector2i):
+	if coords in PROTECTED_CELLS:
+		return
 	if get_cell_source_id(coords) == tiles.bedrock.source_id:
 		if not GlobalDatas.bedrock_breakable:
 			return
@@ -135,6 +139,8 @@ func explode_area(center: Vector2i, radius: int = 2) -> void:
 			_mine_cell_tnt(Vector2i(center.x + dx, center.y + dy))
 
 func _mine_cell_tnt(coords: Vector2i) -> void:
+	if coords in PROTECTED_CELLS:
+		return
 	if get_cell_source_id(coords) == tiles.bedrock.source_id:
 		return
 	if not get_cell_tile_data(coords):
@@ -147,6 +153,8 @@ func _mine_cell_tnt(coords: Vector2i) -> void:
 
 
 func _mine_scaled(coords: Vector2i, value_scale: float) -> void:
+	if coords in PROTECTED_CELLS:
+		return
 	if get_cell_source_id(coords) == tiles.bedrock.source_id:
 		return
 	if not get_cell_tile_data(coords):
@@ -163,12 +171,7 @@ func reset_mine() -> void:
 		_auto_miner_timer.stop()
 		_auto_miner_timer.queue_free()
 		_auto_miner_timer = null
-	cave_noise.seed = randi()
-	ore_noise.seed = randi()
-	for x in range(WIDTH):
-		for y in range(top_layer, top_layer + DEPTH):
-			erase_cell(Vector2i(x, y))
-	generate_world()
+	get_tree().reload_current_scene()
 
 
 func enrich_veins() -> void:
