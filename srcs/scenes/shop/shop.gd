@@ -23,7 +23,9 @@ func _on_buy_button_pressed(item: ShopItem):
 		item.brought()
 		GlobalDatas.set_money(players_money - item.price)
 	else:
-		print("Not enough money")
+		$NotEnough.show()
+		
+		get_tree().create_timer(1.5).timeout.connect($NotEnough.hide)
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("open_shop"):
 		if not is_shop_open:
