@@ -16,7 +16,7 @@ func set_money(amount: int):
 	money = amount
 	money_amount_changed.emit()
 
-func get_money():
+func get_money() -> int:
 	return money
 
 func format_number(number: float) -> String:
