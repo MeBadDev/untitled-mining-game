@@ -12,9 +12,14 @@ func update_shop_entry(item: ShopItem):
 	if item_buy_button.is_connected("pressed", _on_buy_button_pressed):
 			item_buy_button.disconnect("pressed", _on_buy_button_pressed)
 	item_name_display.text = item.name
-	item_price_display.text = str(GlobalDatas.format_number(item.price))
 	item_description_display.text = item.description
 	item_icon_display.texture = item.icon
+	if item.is_sold_out:
+		item_price_display.text = "SOLD OUT"
+		item_buy_button.disabled = true
+		return
+	item_price_display.text = str(GlobalDatas.format_number(item.price))
+	item_buy_button.disabled = false
 	current_signal = item_buy_button.pressed.connect(_on_buy_button_pressed.bind(item))
 	
 func _on_item_container_item_selected(item: ShopItem) -> void:

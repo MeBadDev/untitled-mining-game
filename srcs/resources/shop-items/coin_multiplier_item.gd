@@ -17,4 +17,4 @@ func brought() -> void:
 	if price_tiers.has(next_tier):
 		price = price_tiers[next_tier]
 	else:
-		price = 9999999
+		is_sold_out = true

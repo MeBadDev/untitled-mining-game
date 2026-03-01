@@ -77,14 +77,14 @@ icon = ExtResource("46_stone_tex")
 
 [sub_resource type="Resource" id="Resource_rich"]
 script = ExtResource("24_rich")
-price = 800
+price = 3000
 name = "Rich Vein"
-description = "Immediately enriches the mine with extra ore spawns throughout."
+description = "Enriches ~10% of remaining stone with ore. More useful earlier in the mine."
 icon = ExtResource("44_gold_tex")
 
 [sub_resource type="Resource" id="Resource_cavein"]
 script = ExtResource("25_cavein")
-price = 300
+price = 1500
 name = "Cave-In"
 description = "Fills all empty air cave pockets with stone, giving you more blocks to mine."
 icon = ExtResource("43_dirt_tex")
@@ -121,7 +121,7 @@ icon = ExtResource("31_saa0j")
 script = ExtResource("30_quake")
 price = 2000
 name = "Earthquake"
-description = "Destroys 30% of remaining blocks randomly, paying 60% value on each."
+description = "Destroys 10% of remaining blocks randomly, paying 60% value on each."
 icon = ExtResource("40_bedrock_tex")
 
 [sub_resource type="Resource" id="Resource_bedrockbreak"]
@@ -135,7 +135,7 @@ icon = ExtResource("40_bedrock_tex")
 script = ExtResource("32_goldrush")
 price = 1500
 name = "Gold Rush"
-description = "For 15 seconds, all mined blocks give gold ore value regardless of type."
+description = "For 10 seconds, all mined blocks give 2x gold ore value regardless of type."
 icon = ExtResource("44_gold_tex")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5y2gf"]

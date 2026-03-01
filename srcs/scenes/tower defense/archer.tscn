@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cig6mmp4fvuft"]
+
+[ext_resource type="Texture2D" uid="uid://cgf20fxea2wm0" path="res://srcs/assets/tower defense assets/towers.png" id="1_fldfc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ucxyl"]
+atlas = ExtResource("1_fldfc")
+region = Rect2(41, 42, 41, 42)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gy0b0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ucxyl")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Tower" type="AnimatedSprite2D" unique_id=1300252891]
+z_index = 5
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_gy0b0")
+frame_progress = 1.0

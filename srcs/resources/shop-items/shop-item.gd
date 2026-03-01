@@ -5,6 +5,7 @@ class_name ShopItem
 @export var name := "Placeholder Item"
 @export var description := "Lorem ipsum or whatever i forgot the rest"
 @export var icon :Texture
+var is_sold_out := false
 signal on_brought
 
 

@@ -1,6 +1,6 @@
 extends Node
 
-var money :int = 10000000
+var money :int = 0
 var block_mine_cooldown := 0.15:
 	set(value):
 		block_mine_cooldown = value

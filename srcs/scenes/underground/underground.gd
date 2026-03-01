@@ -95,7 +95,7 @@ func _get_block_value(base_price: int) -> int:
 	if GlobalDatas.rebirth_count > 0:
 		value *= pow(1.5, GlobalDatas.rebirth_count)
 	if GlobalDatas.gold_rush_active:
-		value *= 3.0
+		value *= 2.0
 	if GlobalDatas.coin_multiplier_tier > 0:
 		value *= (1.0 + 0.1 * GlobalDatas.coin_multiplier_tier)
 	if GlobalDatas.lucky_strike_tier > 0:
@@ -173,14 +173,14 @@ func enrich_veins() -> void:
 			var coords := Vector2i(x, y)
 			if get_cell_source_id(coords) != tiles.stone.source_id:
 				continue
-			if randf() > 0.35:
+			if randf() > 0.10:
 				continue
 			var depth_ratio := float(y - top_layer) / float(DEPTH)
 			var roll := randf()
 			var new_source: int
-			if depth_ratio >= 0.75 and roll < 0.3:
+			if depth_ratio >= 0.75 and roll < 0.25:
 				new_source = tiles.diamond_ore.source_id
-			elif depth_ratio >= 0.5 and roll < 0.4:
+			elif depth_ratio >= 0.5 and roll < 0.35:
 				new_source = tiles.gold_ore.source_id
 			elif depth_ratio >= 0.2 and roll < 0.5:
 				new_source = tiles.iron_ore.source_id
@@ -250,4 +250,4 @@ func _auto_mine() -> void:
 
 func start_gold_rush() -> void:
 	GlobalDatas.gold_rush_active = true
-	get_tree().create_timer(15.0).timeout.connect(func(): GlobalDatas.gold_rush_active = false)
+	get_tree().create_timer(10.0).timeout.connect(func(): GlobalDatas.gold_rush_active = false)
