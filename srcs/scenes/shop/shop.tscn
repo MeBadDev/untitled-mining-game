@@ -6,25 +6,51 @@
 [ext_resource type="Script" uid="uid://brmvo6166526x" path="res://srcs/scenes/shop/item_container.gd" id="3_n6h10"]
 [ext_resource type="Texture2D" uid="uid://bj2onu6v7kt1r" path="res://srcs/assets/coin.png" id="3_pqaii"]
 [ext_resource type="Script" uid="uid://c68ct4fh6gptu" path="res://srcs/resources/shop-items/shop-item.gd" id="4_y4dfl"]
-[ext_resource type="Texture2D" uid="uid://dnmo2r2arb3h3" path="res://icon.svg" id="5_6o731"]
+[ext_resource type="Script" uid="uid://lmtog8pfwf6n" path="res://srcs/resources/shop-items/tower-items.gd" id="6_5y2gf"]
 [ext_resource type="Texture2D" uid="uid://b6v3hdnvftav5" path="res://srcs/assets/blocks/cave_vines.png" id="6_6qam2"]
+[ext_resource type="Texture2D" uid="uid://cgf20fxea2wm0" path="res://srcs/assets/tower defense assets/towers.png" id="6_vfnj7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ey7jp"]
 atlas = ExtResource("1_6qb8l")
 region = Rect2(8, 0, 112, 148)
 
-[sub_resource type="Resource" id="Resource_6o731"]
-script = ExtResource("4_y4dfl")
-price = 250
-name = "Placeholder Item 1"
-icon = ExtResource("5_6o731")
-metadata/_custom_type_script = "uid://c68ct4fh6gptu"
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjty3"]
+atlas = ExtResource("6_vfnj7")
+region = Rect2(49, 50, 24, 30)
 
-[sub_resource type="Resource" id="Resource_6qam2"]
-script = ExtResource("4_y4dfl")
-name = "Placeholder Item 2"
-icon = ExtResource("5_6o731")
-metadata/_custom_type_script = "uid://c68ct4fh6gptu"
+[sub_resource type="Resource" id="Resource_vfnj7"]
+script = ExtResource("6_5y2gf")
+price = 500
+name = "Archer Tower"
+description = "Does decent damage and have decent fire rate. Average range."
+icon = SubResource("AtlasTexture_wjty3")
+metadata/_custom_type_script = "uid://lmtog8pfwf6n"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfnj7"]
+atlas = ExtResource("6_vfnj7")
+region = Rect2(49, 98, 24, 31)
+
+[sub_resource type="Resource" id="Resource_wjty3"]
+script = ExtResource("6_5y2gf")
+type = 1
+price = 1500
+name = "Mage Tower"
+description = "Slow fire rate but hard hitting. Very high range."
+icon = SubResource("AtlasTexture_vfnj7")
+metadata/_custom_type_script = "uid://lmtog8pfwf6n"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8fdu"]
+atlas = ExtResource("6_vfnj7")
+region = Rect2(49, 3, 24, 30)
+
+[sub_resource type="Resource" id="Resource_g8fdu"]
+script = ExtResource("6_5y2gf")
+type = 2
+price = 5000
+name = "Explosive Tower"
+description = "Very low range and low fire rate, but does damage in a group"
+icon = SubResource("AtlasTexture_g8fdu")
+metadata/_custom_type_script = "uid://lmtog8pfwf6n"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5y2gf"]
 atlas = ExtResource("1_6qb8l")
@@ -180,7 +206,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 columns = 5
 script = ExtResource("3_n6h10")
-avaliable_items = Array[ExtResource("4_y4dfl")]([SubResource("Resource_6o731"), SubResource("Resource_6qam2")])
+avaliable_items = Array[ExtResource("4_y4dfl")]([SubResource("Resource_vfnj7"), SubResource("Resource_wjty3"), SubResource("Resource_g8fdu")])
 
 [node name="ItemTemplate" type="PanelContainer" parent="Shop/NinePatchRect/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/ItemContainer" unique_id=193023022]
 visible = false

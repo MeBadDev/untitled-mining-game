@@ -5,7 +5,11 @@ var block_mine_cooldown := 0.1:
 	set(value):
 		mine_cooldown_changed.emit()
 
-var towers_in_inventory :Dictionary[Tower.TOWER_TYPE,int]:
+var towers_in_inventory :Dictionary[Tower.TOWER_TYPE,int] = {
+	Tower.TOWER_TYPE.ARCHER: 0,
+	Tower.TOWER_TYPE.MAGE: 0,
+	Tower.TOWER_TYPE.EXPLOSIVE: 0
+}:
 	# For example, {Tower.TOWER_TYPE.MAGE, 4} means 4 mage towers
 	set(value):
 		towers_amount_changed.emit()
