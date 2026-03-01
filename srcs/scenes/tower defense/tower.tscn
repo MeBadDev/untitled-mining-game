@@ -1,12 +1,16 @@
 [gd_scene format=3 uid="uid://cig6mmp4fvuft"]
 
-[ext_resource type="Texture2D" uid="uid://dnmo2r2arb3h3" path="res://icon.svg" id="1_ucxyl"]
+[ext_resource type="Texture2D" uid="uid://tr3xelvdurwc" path="res://srcs/assets/tower defense assets/Mouse.png" id="1_ucxyl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gy0b0"]
+atlas = ExtResource("1_ucxyl")
+region = Rect2(0, 0, 76, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gy0b0"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_ucxyl")
+"texture": SubResource("AtlasTexture_gy0b0")
 }],
 "loop": false,
 "name": &"default",
