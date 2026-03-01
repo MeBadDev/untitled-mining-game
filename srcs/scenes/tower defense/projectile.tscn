@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cegfrciooxgj2"]
+
+[ext_resource type="Texture2D" uid="uid://tr3xelvdurwc" path="res://srcs/assets/tower defense assets/Mouse.png" id="1_d2x4f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ne0a6"]
+atlas = ExtResource("1_d2x4f")
+region = Rect2(0, 0, 76, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ws2v5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ne0a6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Projectile" type="AnimatedSprite2D" unique_id=1020889427]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_ws2v5")
